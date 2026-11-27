@@ -274,7 +274,9 @@ class CatalogCardsController(
             .setView(downloadGuide)
             .setTitle(if (opensPlayStore) R.string.catalog_store_title else R.string.dialogDownloadTitle)
             .setMessage(if (opensPlayStore) R.string.catalog_store_message else R.string.dialogDownloadMessage)
-            .setNegativeButton(R.string.cancel, null)
+            .setNeutralButton(R.string.cancel) { _, _ ->
+                Toast.makeText(context, R.string.cancelOperation, Toast.LENGTH_SHORT).show()
+            }
             .setPositiveButton(R.string.ok) { _, _ -> launchExternal(Intent(Intent.ACTION_VIEW, url.toUri())) }
             .show()
     }
