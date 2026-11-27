@@ -383,8 +383,7 @@ class VersionCheckStateTest {
             "0.431.0",
             selectTargetVersion(
                 listOf("0.433.0", "0.432.0", "0.431.0"),
-                listOf("0.432.0"),
-                "0.433.0",
+                listOf(listOf("0.432.0"), listOf("0.432.0")),
                 currentVersion = "0.431.0",
                 preserveSelection = true
             )
@@ -392,13 +391,12 @@ class VersionCheckStateTest {
     }
 
     @Test
-    fun unpreservedProvisionalSelectionYieldsToFirstAvailableSupportedVersion() {
+    fun unpreservedProvisionalSelectionYieldsToNewestSupportedVersion() {
         assertEquals(
             "0.432.0",
             selectTargetVersion(
                 listOf("0.433.0", "0.432.0", "0.431.0"),
-                listOf("0.434.0", "0.432.0", "0.431.0"),
-                "0.433.0",
+                listOf(listOf("0.434.0", "0.431.0", "0.432.0")),
                 currentVersion = "0.433.0",
                 preserveSelection = false
             )
@@ -411,39 +409,35 @@ class VersionCheckStateTest {
         val supported = listOf("0.432.0", "0.431.0")
         val productionFirst = selectTargetVersion(
             available,
-            supported,
-            "0.431.0",
+            listOf(supported),
             currentVersion = null,
             preserveSelection = false
         )
         val provisionalListFirst = selectTargetVersion(
             available,
             emptyList(),
-            "0.431.0",
             currentVersion = null,
             preserveSelection = false
         )
         val listFirst = selectTargetVersion(
             available,
-            supported,
-            "0.431.0",
+            listOf(supported),
             currentVersion = provisionalListFirst,
             preserveSelection = false
         )
 
-        assertEquals("0.431.0", provisionalListFirst)
+        assertEquals("0.433.0", provisionalListFirst)
         assertEquals("0.432.0", productionFirst)
         assertEquals(productionFirst, listFirst)
     }
 
     @Test
-    fun unavailableCurrentSelectionFallsBackToSupportedSourceOrder() {
+    fun unavailableCurrentSelectionFallsBackToNewestSupportedVersion() {
         assertEquals(
-            "0.431.0",
+            "0.432.0",
             selectTargetVersion(
                 listOf("0.433.0", "0.432.0", "0.431.0"),
-                listOf("0.431.0", "0.432.0"),
-                "0.433.0",
+                listOf(listOf("0.431.0", "0.432.0")),
                 currentVersion = "0.434.0",
                 preserveSelection = true
             )
@@ -451,13 +445,12 @@ class VersionCheckStateTest {
     }
 
     @Test
-    fun availableMinimumIsUsedWhenNoSupportedVersionIsAvailable() {
+    fun newestEligibleVersionIsUsedWhenNoSupportedVersionIsAvailable() {
         assertEquals(
-            "0.431.0",
+            "0.433.0",
             selectTargetVersion(
                 listOf("0.433.0", "0.431.0"),
-                listOf("0.430.0"),
-                "0.431.0",
+                listOf(listOf("0.430.0")),
                 currentVersion = null,
                 preserveSelection = false
             )
@@ -465,14 +458,13 @@ class VersionCheckStateTest {
     }
 
     @Test
-    fun staleOrInvalidMinimumCannotSelectOutsideAvailableVersions() {
-        listOf("0.430.0", "ERROR", "").forEach { minimumVersion ->
+    fun unsupportedOrStaleSourceEntriesCannotSelectOutsideEligibleVersions() {
+        listOf("0.430.0", "0.434.0", "ERROR", "").forEach { sourceVersion ->
             assertEquals(
                 "0.433.0",
                 selectTargetVersion(
                     listOf("0.433.0", "0.431.0"),
-                    listOf("0.434.0"),
-                    minimumVersion,
+                    listOf(listOf(sourceVersion), listOf(sourceVersion)),
                     currentVersion = "0.435.0",
                     preserveSelection = true
                 )
@@ -485,8 +477,7 @@ class VersionCheckStateTest {
         assertNull(
             selectTargetVersion(
                 emptyList(),
-                listOf("0.431.0"),
-                "0.431.0",
+                listOf(listOf("0.431.0")),
                 currentVersion = "0.431.0",
                 preserveSelection = true
             )
@@ -497,16 +488,14 @@ class VersionCheckStateTest {
     fun provisionalSupportedListCannotReplaceRestoredSelection() {
         val provisional = selectTargetVersion(
             listOf("0.431.0"),
-            listOf("0.431.0"),
-            "0.431.0",
+            listOf(listOf("0.431.0")),
             currentVersion = "0.433.0",
             preserveSelection = true,
             availableVersionsConfirmed = false
         )
         val confirmed = selectTargetVersion(
             listOf("0.433.0", "0.431.0"),
-            listOf("0.431.0"),
-            "0.431.0",
+            listOf(listOf("0.431.0")),
             currentVersion = provisional,
             preserveSelection = true,
             availableVersionsConfirmed = true
@@ -521,7 +510,6 @@ class VersionCheckStateTest {
         val provisional = selectTargetVersion(
             emptyList(),
             emptyList(),
-            "",
             currentVersion = "0.433.0",
             preserveSelection = true,
             availableVersionsConfirmed = false
@@ -532,8 +520,7 @@ class VersionCheckStateTest {
             "0.431.0",
             selectTargetVersion(
                 listOf("0.431.0"),
-                listOf("0.431.0"),
-                "0.431.0",
+                listOf(listOf("0.431.0")),
                 currentVersion = provisional,
                 preserveSelection = true,
                 availableVersionsConfirmed = true
@@ -548,16 +535,14 @@ class VersionCheckStateTest {
         val supported = listOf("0.431.0")
         val productionFirst = selectTargetVersion(
             supported,
-            supported,
-            "0.431.0",
+            listOf(supported),
             currentVersion = restored,
             preserveSelection = true,
             availableVersionsConfirmed = false
         )
         val productionThenList = selectTargetVersion(
             available,
-            supported,
-            "0.431.0",
+            listOf(supported),
             currentVersion = productionFirst,
             preserveSelection = true,
             availableVersionsConfirmed = true
@@ -565,15 +550,13 @@ class VersionCheckStateTest {
         val listFirst = selectTargetVersion(
             available,
             emptyList(),
-            "0.431.0",
             currentVersion = restored,
             preserveSelection = true,
             availableVersionsConfirmed = true
         )
         val listThenProduction = selectTargetVersion(
             available,
-            supported,
-            "0.431.0",
+            listOf(supported),
             currentVersion = listFirst,
             preserveSelection = true,
             availableVersionsConfirmed = true
@@ -590,8 +573,7 @@ class VersionCheckStateTest {
                 "0.431.0",
                 selectTargetVersion(
                     listOf("0.431.0"),
-                    listOf("0.431.0"),
-                    "0.431.0",
+                    listOf(listOf("0.431.0")),
                     currentVersion,
                     preserveSelection = true,
                     availableVersionsConfirmed = false
@@ -602,12 +584,234 @@ class VersionCheckStateTest {
             "0.431.0",
             selectTargetVersion(
                 listOf("0.431.0"),
-                listOf("0.431.0"),
-                "0.431.0",
+                listOf(listOf("0.431.0")),
                 currentVersion = "0.433.0",
                 preserveSelection = false,
                 availableVersionsConfirmed = false
             )
         )
+    }
+
+    @Test
+    fun moreSupportingToolsOutweighANewerVersion() {
+        assertEquals(
+            "0.431.0",
+            selectTargetVersion(
+                listOf("0.433.0", "0.432.0", "0.431.0"),
+                listOf(
+                    listOf("0.433.0", "0.432.0", "0.431.0"),
+                    listOf("0.432.0", "0.431.0"),
+                    listOf("0.431.0")
+                ),
+                currentVersion = null,
+                preserveSelection = false
+            )
+        )
+    }
+
+    @Test
+    fun equalSupportCountsUseNumericVersionOrderInsteadOfSourceOrStringOrder() {
+        listOf(listOf("0.9", "0.10"), listOf("0.10", "0.9")).forEach { candidates ->
+            assertEquals(
+                "0.10",
+                selectTargetVersion(
+                    candidates,
+                    listOf(listOf("0.9"), listOf("0.10")),
+                    currentVersion = null,
+                    preserveSelection = false
+                )
+            )
+        }
+    }
+
+    @Test
+    fun repeatedVersionsInOneToolDoNotOutvoteMultipleTools() {
+        assertEquals(
+            "0.431.0",
+            selectTargetVersion(
+                listOf("0.433.0", "0.431.0"),
+                listOf(
+                    List(20) { "0.433.0" },
+                    listOf("0.431.0"),
+                    listOf("0.431.0")
+                ),
+                currentVersion = null,
+                preserveSelection = false
+            )
+        )
+    }
+
+    @Test
+    fun unknownEmptyOrUnusableListsGiveNoSupportVotes() {
+        assertEquals(
+            "0.10",
+            selectTargetVersion(
+                listOf("0.9", "0.10"),
+                listOf(null, emptyList(), listOf("ERROR", "")),
+                currentVersion = null,
+                preserveSelection = false
+            )
+        )
+    }
+
+    @Test
+    fun knownSupportStillWinsWhenOtherToolsAreUnknown() {
+        assertEquals(
+            "0.9",
+            selectTargetVersion(
+                listOf("0.10", "0.9"),
+                listOf(null, listOf("0.9"), emptyList()),
+                currentVersion = null,
+                preserveSelection = false
+            )
+        )
+    }
+
+    @Test
+    fun partialSuccessfulProbeCanChangeTheDefaultBeforeOtherProbesFinish() {
+        val available = listOf("0.433.0", "0.432.0", "0.431.0")
+        val listedSupport = listOf(listOf("0.433.0", "0.432.0", "0.431.0"))
+        val provisional = selectTargetVersion(available, listedSupport, null, false)
+
+        assertEquals("0.433.0", provisional)
+        assertEquals(
+            "0.432.0",
+            selectTargetVersion(
+                available, listedSupport, provisional, false,
+                probedSupportByVersion = mapOf("0.432.0" to true)
+            )
+        )
+    }
+
+    @Test
+    fun unsupportedAndMissingProbesGiveNoVotes() {
+        assertEquals(
+            "0.10",
+            selectTargetVersion(
+                listOf("0.9", "0.10"),
+                emptyList(),
+                currentVersion = null,
+                preserveSelection = false,
+                probedSupportByVersion = mapOf("0.9" to false, "0.8" to true)
+            )
+        )
+    }
+
+    @Test
+    fun probeVoteRequiresExactEndpointRatherThanNumericallyEquivalentName() {
+        assertEquals(
+            "0.432.0",
+            selectTargetVersion(
+                listOf("0.431.0-arm64", "0.432.0"),
+                emptyList(),
+                currentVersion = null,
+                preserveSelection = false,
+                probedSupportByVersion = mapOf("0.431.0" to true)
+            )
+        )
+    }
+
+    @Test
+    fun listedSupportRetainsExistingNumericSuffixCompatibility() {
+        assertEquals(
+            "0.431.0-arm64",
+            selectTargetVersion(
+                listOf("0.432.0", "0.431.0-arm64"),
+                listOf(listOf("0.431.0-beta"), listOf("0.431.0 (測試版)")),
+                currentVersion = null,
+                preserveSelection = false
+            )
+        )
+    }
+
+    @Test
+    fun explicitSelectionRemainsWhenLaterListsAndProbesFavorAnotherVersion() {
+        assertEquals(
+            "0.431.0",
+            selectTargetVersion(
+                listOf("0.433.0", "0.431.0"),
+                listOf(listOf("0.433.0"), listOf("0.433.0")),
+                currentVersion = "0.431.0",
+                preserveSelection = true,
+                probedSupportByVersion = mapOf("0.433.0" to true)
+            )
+        )
+    }
+
+    @Test
+    fun independentSupportArrivalOrdersConvergeOnTheSameDefault() {
+        val candidates = listOf("0.433.0", "0.432.0", "0.431.0")
+        val sources = listOf(listOf("0.433.0", "0.431.0"), listOf("0.432.0", "0.431.0"))
+        val probes = mapOf("0.432.0" to true)
+        val orders = listOf(
+            listOf(0, 1, 2), listOf(0, 2, 1), listOf(1, 0, 2),
+            listOf(1, 2, 0), listOf(2, 0, 1), listOf(2, 1, 0)
+        )
+
+        orders.forEach { order ->
+            val loadedSources = MutableList<List<String>?>(2) { null }
+            var loadedProbes = emptyMap<String, Boolean>()
+            var current: String? = null
+            order.forEach { source ->
+                if (source == 2) loadedProbes = probes else loadedSources[source] = sources[source]
+                current = selectTargetVersion(
+                    candidates, loadedSources, current, false,
+                    probedSupportByVersion = loadedProbes
+                )
+            }
+            // Both 0.432.0 and 0.431.0 have two votes, so the numeric newer one wins.
+            assertEquals(order.toString(), "0.432.0", current)
+        }
+    }
+
+    @Test
+    fun unknownSupportAfterRecreationDoesNotLockAnAutomaticSelection() {
+        val candidates = listOf("0.433.0", "0.431.0")
+        val restoredAuto = "0.433.0"
+        assertEquals(
+            "0.431.0",
+            selectTargetVersion(
+                candidates, listOf(listOf("0.431.0")), restoredAuto, false,
+                probedSupportByVersion = mapOf("0.431.0" to true)
+            )
+        )
+    }
+
+    @Test
+    fun rankingDoesNotMutateCandidatesToolListsOrProbeResults() {
+        val candidates = mutableListOf("0.9", "0.10", "0.9")
+        val source = mutableListOf("0.9", "0.10", "0.10")
+        val sources = mutableListOf<List<String>?>(source, null)
+        val probes = mutableMapOf("0.9" to false, "0.10" to true)
+        val candidatesBefore = candidates.toList()
+        val sourcesBefore = sources.map { it?.toList() }
+        val probesBefore = probes.toMap()
+
+        assertEquals(
+            "0.10",
+            selectTargetVersion(candidates, sources, null, false, probedSupportByVersion = probes)
+        )
+        assertEquals(candidatesBefore, candidates)
+        assertEquals(sourcesBefore, sources)
+        assertEquals(probesBefore, probes)
+    }
+
+    @Test
+    fun higherMinimumCannotKeepAnIneligibleCachedOrManualTarget() {
+        val available = filterVersionsAtOrAboveMinimum(
+            listOf("0.432.0", "0.431.0"), "0.433.0"
+        )
+        listOf(false, true).forEach { preserveSelection ->
+            assertNull(
+                selectTargetVersion(
+                    available,
+                    listOf(listOf("0.432.0"), listOf("0.432.0")),
+                    currentVersion = "0.432.0",
+                    preserveSelection = preserveSelection,
+                    availableVersionsConfirmed = true,
+                    probedSupportByVersion = mapOf("0.432.0" to true)
+                )
+            )
+        }
     }
 }

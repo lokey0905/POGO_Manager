@@ -115,15 +115,17 @@ fun getProbedCompatibilityStatus(
 
 /**
  * Preserves an explicit selection until the available-version list is confirmed.
- * Once confirmed, chooses only an available version in the existing source-list ordering.
+ * Otherwise prefers the version supported by the most tools, then the newest numeric version.
+ * The caller supplies only eligible/downloadable candidates. Each list is one tool; exact
+ * successful probes are one additional tool, even while its other versions are still pending.
  */
 fun selectTargetVersion(
     availableVersions: List<String>,
-    supportedVersions: List<String>,
-    minimumVersion: String,
+    supportedVersionsByTool: List<List<String>?>,
     currentVersion: String?,
     preserveSelection: Boolean,
-    availableVersionsConfirmed: Boolean = true
+    availableVersionsConfirmed: Boolean = true,
+    probedSupportByVersion: Map<String, Boolean> = emptyMap()
 ): String? {
     if (preserveSelection && !availableVersionsConfirmed && !currentVersion.isNullOrBlank()) {
         return currentVersion
@@ -133,7 +135,15 @@ fun selectTargetVersion(
         return currentVersion
     }
 
-    return supportedVersions.firstOrNull { it in available }
-        ?: minimumVersion.takeIf { it in available }
-        ?: availableVersions.firstOrNull()
+    // Compute scores once, rather than repeating compatibility checks inside the comparator.
+    val scoredVersions = available.map { version ->
+        val supportedToolCount = supportedVersionsByTool.count { supportedVersions ->
+            getCompatibilityStatus(version, supportedVersions) == CompatibilityStatus.Supported
+        } + if (probedSupportByVersion[version] == true) 1 else 0
+        version to supportedToolCount
+    }
+    return scoredVersions.maxWithOrNull { first, second ->
+        val supportComparison = first.second.compareTo(second.second)
+        if (supportComparison != 0) supportComparison else compareVersions(first.first, second.first)
+    }?.first
 }

@@ -122,6 +122,7 @@ class AppsPoke : Fragment() {
     private companion object {
         const val DOWNLOAD_BUTTON_ACTION_OPEN_APP = "open_app"
         const val STATE_SELECTED_POGO_VERSION = "selected_pogo_version"
+        const val STATE_PRESERVE_POGO_VERSION_SELECTION = "preserve_pogo_version_selection"
         const val STATE_ALL_SUPPORTED_VERSIONS_EXPANDED =
             "all_supported_versions_expanded"
     }
@@ -178,7 +179,10 @@ class AppsPoke : Fragment() {
             ?.takeIf { it.isNotBlank() }
             ?.let {
                 choosePogoVersion = it
-                preservePogoVersionSelection = true
+                // Older saved states did not distinguish automatic and manual selection.
+                preservePogoVersionSelection = savedInstanceState.getBoolean(
+                    STATE_PRESERVE_POGO_VERSION_SELECTION, true
+                )
             }
         allSupportedVersionsExpanded = savedInstanceState?.getBoolean(
             STATE_ALL_SUPPORTED_VERSIONS_EXPANDED,
@@ -388,6 +392,7 @@ class AppsPoke : Fragment() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString(STATE_SELECTED_POGO_VERSION, choosePogoVersion)
+        outState.putBoolean(STATE_PRESERVE_POGO_VERSION_SELECTION, shouldPreservePogoVersionSelection())
         outState.putBoolean(
             STATE_ALL_SUPPORTED_VERSIONS_EXPANDED,
             allSupportedVersionsExpanded
@@ -477,9 +482,8 @@ class AppsPoke : Fragment() {
         pgToolsProductionUrl = ""
         pgToolsTestAppVersion = getString(R.string.notInstalled)
         pgToolsTestUrl = ""
-        // Preserve the user's target across recreation, but never retain the old View.
-        preservePogoVersionSelection = shouldPreservePogoVersionSelection() ||
-                choosePogoVersion != getString(R.string.notInstalled)
+        // Preserve manual selection, without locking an automatic recommendation.
+        preservePogoVersionSelection = shouldPreservePogoVersionSelection()
         super.onDestroyView()
     }
 
@@ -805,8 +809,7 @@ class AppsPoke : Fragment() {
         pgToolsTestVersionCheckFailed = false
         pgSharpRootVersionCheckFailed = false
         dataHubVersionCheckFailed = false
-        preservePogoVersionSelection = shouldPreservePogoVersionSelection() ||
-                (choosePogoVersion.isNotBlank() && choosePogoVersion != getString(R.string.notInstalled))
+        preservePogoVersionSelection = shouldPreservePogoVersionSelection()
         updateCompatibilitySummary(view)
 
         val formatInstallVersion: String = getString(R.string.version_label_installed)
@@ -846,6 +849,7 @@ class AppsPoke : Fragment() {
         var noEligiblePokemonVersions = false
         var displayedUpdateCount = 0
         var polygonRequestInFlight = false
+        var displayedTargetVersions: List<String>? = null
 
         fun retryVersionCheck() {
             swipeRefreshLayout.isRefreshing = true
@@ -912,12 +916,14 @@ class AppsPoke : Fragment() {
         }
 
         fun setVersionListAdapter(versions: List<String>) {
+            if (displayedTargetVersions == versions) return
             val adapter: ArrayAdapter<String> = ArrayAdapter(
                 view.context,
                 android.R.layout.simple_list_item_1,
                 versions
             )
             autoCompleteTextView?.setAdapter(adapter)
+            displayedTargetVersions = versions.toList()
         }
 
         fun setSupportVersionStatus(textViewId: Int, status: String) {
@@ -1428,6 +1434,54 @@ class AppsPoke : Fragment() {
             }
         }
 
+        fun selectAvailableTarget() {
+            val availableVersionsConfirmed = pokemonListResolved || nowPogoVersionsList.isNotEmpty()
+            val candidates = if (availableVersionsConfirmed) {
+                // A confirmed empty game list must not fall back to a tool's stale list.
+                nowPogoVersionsList.map { it.pogoVersion }
+            } else {
+                pgtoolsVersionsList.ifEmpty { pgToolsTestVersionsList }.map { it.pogoVersion }
+            }
+            val available = filterVersionsAtOrAboveMinimum(candidates, pokemonMinVersion).distinct()
+            setVersionListAdapter(available)
+            val target = selectTargetVersion(
+                availableVersions = available,
+                supportedVersionsByTool = getToolCompatibilitySources()
+                    .filter { it.appName != "pokemod" }
+                    .map { it.supportedVersions },
+                currentVersion = choosePogoVersion,
+                preserveSelection = shouldPreservePogoVersionSelection(),
+                availableVersionsConfirmed = availableVersionsConfirmed,
+                // Pokemod reports each exact version separately, including partial results.
+                probedSupportByVersion = pokemodVersionResults
+            )
+            if (target != null) {
+                noEligiblePokemonVersions = false
+                if (target != choosePogoVersion) {
+                    // A removed manual target falls back to automatic ranking, not a new lock.
+                    preservePogoVersionSelection = false
+                }
+                if (autoCompleteTextView?.text?.toString() != target) {
+                    autoCompleteTextView?.setText(target, false)
+                }
+                updatePogoVersionSelection(target, view)
+            } else if (availableVersionsConfirmed) {
+                // An authoritative empty eligible list is not a network failure/stale-cache case.
+                noEligiblePokemonVersions = true
+                choosePogoVersion = getString(R.string.notInstalled)
+                preservePogoVersionSelection = false
+                autoCompleteTextView?.setText("", false)
+                pokemodVersionResults.clear()
+                pokemodVersionList.clear()
+                pokemodSupportDataLoaded = false
+                val noVersions = getString(R.string.versionCheckNoSupportedVersion)
+                pokeSupportVersion.text = getString(R.string.version_label_target, noVersions)
+                pokeAresSupportVersion.text = getString(R.string.version_label_target, noVersions)
+                setSupportVersionStatus(R.id.supportVersion_pokemod, getString(R.string.compatibility_unknown))
+                setPokemonDownloadActionsForVersionError()
+            }
+        }
+
         fun getPGSharpRootVersion() {
             launchCheck(VersionCheckSource.PGSHARP) {
                 val versionInfo = PgSharpRootApi().getVersionInfo(getString(R.string.url_PGSharpRootAPI))
@@ -1454,6 +1508,7 @@ class AppsPoke : Fragment() {
                 updateMinimumFilteredSupportedVersions(
                     R.id.supportVersion_PGSharpRoot, pgSharpRootVersionsList, pgSharpRootSupportDataLoaded
                 )
+                selectAvailableTarget()
                 checkAppVersion()
                 updateCompatibilitySummary(view)
             }
@@ -1494,6 +1549,9 @@ class AppsPoke : Fragment() {
                         pokemodVersionList,
                         pokemodVersionList.isNotEmpty() || pokemodSupportDataLoaded
                     )
+                    val previousTarget = choosePogoVersion
+                    selectAvailableTarget()
+                    if (choosePogoVersion != previousTarget) checkAppVersion()
                     updateCompatibilitySummary(view)
                     Log.i("AppsPoke", "PokemodProbe version=$version supported=${unsupported?.not()}")
                 }
@@ -1501,40 +1559,6 @@ class AppsPoke : Fragment() {
                     markVersionCheckFailed(VersionCheckSource.POKEMOD_SUPPORT)
                     updateCompatibilitySummary(view)
                 }
-            }
-        }
-
-        fun selectAvailableTarget() {
-            val available = nowPogoVersionsList.map { it.pogoVersion }.ifEmpty {
-                filterVersionsAtOrAboveMinimum(
-                    pgtoolsVersionsList.ifEmpty { pgToolsTestVersionsList }.map { it.pogoVersion },
-                    pokemonMinVersion
-                )
-            }.distinct()
-            setVersionListAdapter(available)
-            val target = selectTargetVersion(
-                available, pgtoolsVersionsList.map { it.pogoVersion },
-                pokemonMinVersion, choosePogoVersion, shouldPreservePogoVersionSelection(),
-                availableVersionsConfirmed = pokemonListResolved || nowPogoVersionsList.isNotEmpty()
-            )
-            if (target != null) {
-                noEligiblePokemonVersions = false
-                autoCompleteTextView?.setText(target, false)
-                updatePogoVersionSelection(target, view)
-            } else if (pokemonListResolved) {
-                // An authoritative empty eligible list is not a network failure/stale-cache case.
-                noEligiblePokemonVersions = true
-                choosePogoVersion = getString(R.string.notInstalled)
-                preservePogoVersionSelection = false
-                autoCompleteTextView?.setText("", false)
-                pokemodVersionResults.clear()
-                pokemodVersionList.clear()
-                pokemodSupportDataLoaded = false
-                val noVersions = getString(R.string.versionCheckNoSupportedVersion)
-                pokeSupportVersion.text = getString(R.string.version_label_target, noVersions)
-                pokeAresSupportVersion.text = getString(R.string.version_label_target, noVersions)
-                setSupportVersionStatus(R.id.supportVersion_pokemod, getString(R.string.compatibility_unknown))
-                setPokemonDownloadActionsForVersionError()
             }
         }
 
@@ -1648,6 +1672,8 @@ class AppsPoke : Fragment() {
                         markVersionCheckFailed(VersionCheckSource.POKEMON_MINIMUM)
                     }
                     refreshMinimumFilteredToolVersions()
+                    selectAvailableTarget()
+                    checkAppVersion()
                 } finally {
                     if (checkJob.isActive && versionCheckJob === checkJob) getPokemonAllowLoginList()
                 }
