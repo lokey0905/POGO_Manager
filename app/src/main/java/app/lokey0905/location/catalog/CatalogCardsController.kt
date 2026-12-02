@@ -66,10 +66,13 @@ class CatalogCardsController(
     init {
         entries.forEachIndexed { index, app ->
             val section = app.section
-            if (showSectionHeaders && section != null && (index == 0 || entries[index - 1].section != section)) {
+            val visibleSectionTitle = if (showSectionHeaders) {
+                section?.let { context.getString(sectionTitle(it)) }
+            } else null
+            if (visibleSectionTitle != null && (index == 0 || entries[index - 1].section != section)) {
                 val heading = LayoutInflater.from(context)
                     .inflate(R.layout.item_catalog_section, container, false) as TextView
-                heading.setText(sectionTitle(section))
+                heading.text = visibleSectionTitle
                 ViewCompat.setAccessibilityHeading(heading, true)
                 container.addView(heading)
             }
@@ -80,7 +83,13 @@ class CatalogCardsController(
             card.tag = app
             cards[app] = card
             container.addView(card)
-            card.findViewById<TextView>(R.id.catalog_category).setText(category(app))
+            card.findViewById<TextView>(R.id.catalog_category).apply {
+                val categoryText = context.getString(category(app))
+                text = categoryText
+                visibility = if (shouldShowCatalogCategory(categoryText, visibleSectionTitle)) {
+                    View.VISIBLE
+                } else View.GONE
+            }
             card.findViewById<TextView>(R.id.catalog_name).setText(title(app))
             // Catalog artwork must not change with package installation or refresh results.
             card.findViewById<ImageView>(R.id.catalog_icon).setImageResource(catalogAppIcon(app))
