@@ -66,6 +66,8 @@
                     android:id="@+id/gridLayout1"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/shortcut_grid_horizontal_padding"
+                    android:paddingEnd="@dimen/shortcut_grid_horizontal_padding"
                     android:columnCount="2">
 
                     <com.google.android.material.card.MaterialCardView
@@ -344,6 +346,8 @@
                     android:id="@+id/gridLayout2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/shortcut_grid_horizontal_padding"
+                    android:paddingEnd="@dimen/shortcut_grid_horizontal_padding"
                     android:columnCount="2">
 
 
@@ -586,6 +590,8 @@
                     android:id="@+id/gridLayout3"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/shortcut_grid_horizontal_padding"
+                    android:paddingEnd="@dimen/shortcut_grid_horizontal_padding"
                     android:columnCount="2">
 
 

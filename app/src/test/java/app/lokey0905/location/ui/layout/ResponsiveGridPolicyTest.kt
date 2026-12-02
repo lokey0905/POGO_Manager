@@ -7,8 +7,9 @@ class ResponsiveGridPolicyTest {
     private fun homeColumns(width: Float, fontScale: Float = 1f) =
         responsiveGridColumnCount(width, 280f, 8f, fontScale, 2)
 
-    private fun shortcutColumns(width: Float, fontScale: Float = 1f) =
-        responsiveGridColumnCount(width, 148f, 8f, fontScale, 4)
+    // Match the measured width passed by ShortCuts: exclude the grid's 8dp padding per side.
+    private fun shortcutColumns(gridWidth: Float, fontScale: Float = 1f) =
+        responsiveGridColumnCount(gridWidth - 16f, 140f, 8f, fontScale, 4)
 
     @Test
     fun shortcutPhonesKeepTwoColumnsWithModeratelyLargerFonts() {
@@ -24,11 +25,11 @@ class ResponsiveGridPolicyTest {
     }
 
     @Test
-    fun shortcutTwoColumnBoundariesIncludeBothHorizontalMargins() {
+    fun shortcutTwoColumnBoundariesIncludeGridPaddingAndCardMargins() {
         assertEquals(1, shortcutColumns(327f))
         assertEquals(2, shortcutColumns(328f))
-        assertEquals(1, shortcutColumns(357f, fontScale = 1.1f))
-        assertEquals(2, shortcutColumns(358f, fontScale = 1.1f))
+        assertEquals(1, shortcutColumns(355f, fontScale = 1.1f))
+        assertEquals(2, shortcutColumns(356f, fontScale = 1.1f))
     }
 
     @Test
