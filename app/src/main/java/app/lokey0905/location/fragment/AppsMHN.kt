@@ -28,9 +28,12 @@ import app.lokey0905.location.catalog.CatalogCardsController
 import app.lokey0905.location.api.MhnToolsChannel
 import app.lokey0905.location.api.MhnToolsVersionInfo
 import app.lokey0905.location.api.parseMhnToolsVersionInfo
+import app.lokey0905.location.api.parseMhnJoystickVersionInfo
 import app.lokey0905.location.api.mergeMhnSupportedVersions
 import app.lokey0905.location.version.CompatibilityStatus
+import app.lokey0905.location.version.RemoteVersionPresentation
 import app.lokey0905.location.version.getCompatibilityStatus
+import app.lokey0905.location.version.getRemoteVersionPresentation
 import app.lokey0905.location.version.VersionCheckSummary
 import app.lokey0905.location.version.getVersionCheckSummary
 import app.lokey0905.location.version.selectMhnTargetVersionDuringRefresh
@@ -50,7 +53,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
-import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import androidx.core.net.toUri
@@ -78,6 +80,7 @@ class AppsMHN : Fragment() {
     private var versionCheckJob: Job? = null
 
     private var url_joystick = ""
+    private var joystickVersion: String? = null
 
     private var appListCheckFailed = false
     private var appListCheckDone = false
@@ -358,6 +361,7 @@ class AppsMHN : Fragment() {
 
         val mhnSupportVersion = view.findViewById<TextView>(R.id.mhn_new_version)
         val mhnToolsSupportVersion = view.findViewById<TextView>(R.id.mhnTools_new_version)
+        val gpsLatestVersion = view.findViewById<TextView>(R.id.gps_new_version)
         val hylianerSupportVersion = view.findViewById<TextView>(R.id.hylianer_new_version)
 
         val versionSelector = view.findViewById<MaterialAutoCompleteTextView>(R.id.mhn_spinner)
@@ -401,6 +405,17 @@ class AppsMHN : Fragment() {
         hylianerSupportVersion.text = getString(R.string.version_label_latest, getString(R.string.version_value_unknown))
 
         fun checkAppVersion(showDialogs: Boolean = true) {
+            val joystickVersionText = when (val state = getRemoteVersionPresentation(
+                joystickVersion, getString(R.string.notInstalled),
+                loading = !appListCheckDone, failed = appListCheckFailed
+            )) {
+                RemoteVersionPresentation.Loading -> getString(R.string.version_value_loading)
+                RemoteVersionPresentation.Unknown -> getString(R.string.version_value_unknown)
+                RemoteVersionPresentation.Failed -> getString(R.string.version_value_failed)
+                is RemoteVersionPresentation.Available -> state.version
+                is RemoteVersionPresentation.Stale -> getString(R.string.version_value_stale, state.version)
+            }
+            gpsLatestVersion.text = getString(R.string.version_label_latest, joystickVersionText)
             val selectedChannel = if (mhnTestVersion) MhnToolsChannel.TEST else MhnToolsChannel.RELEASE
             val selectedInfo = mhnToolsResults[selectedChannel]
             mhnToolsVersion = selectedInfo?.appVersion ?: getString(R.string.notInstalled)
@@ -664,8 +679,7 @@ class AppsMHN : Fragment() {
         }
         checkScope.launch {
             val result = try {
-                val json = JSONObject(readVersionJson(getString(R.string.url_appInfo)))
-                Result.success(json.getJSONObject("mhn").getJSONObject("joystick").getString("url"))
+                Result.success(parseMhnJoystickVersionInfo(readVersionJson(getString(R.string.url_appInfo))))
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
@@ -675,7 +689,10 @@ class AppsMHN : Fragment() {
             if (!isCurrentCheck()) return@launch
             appListCheckDone = true
             appListCheckFailed = result.isFailure
-            result.onSuccess { url_joystick = it }
+            result.onSuccess {
+                url_joystick = it.downloadUrl
+                joystickVersion = it.appVersion
+            }
             checkAppVersion(showDialogs = false)
         }
     }
