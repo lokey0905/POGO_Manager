@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matching terms in upstream download titles; the displayed title itself stays unchanged. -->
+    <string-array name="shortcut_title_keep_together_phrases" translatable="false">
+        <item>管理頁面</item>
+        <item>瀏覽器</item>
+        <item>最新版</item>
+        <item>測試版</item>
+        <item>穩定版</item>
+    </string-array>
+</resources>

@@ -30,6 +30,7 @@ import app.lokey0905.location.shortcut.createPinnedShortcutIcon
 import app.lokey0905.location.shortcut.hasMiuiSecurityCore
 import app.lokey0905.location.shortcut.pinnedShortcutIconResource
 import app.lokey0905.location.ui.layout.responsiveGridColumnCount
+import app.lokey0905.location.ui.text.setShortcutCardTitle
 import app.lokey0905.location.widget.LocationAccuracyActivity
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.material.card.MaterialCardView
@@ -401,6 +402,7 @@ class ShortCuts: Fragment() {
             val cardMargin = resources.getDimensionPixelSize(R.dimen.shortcut_card_margin)
             val cardHorizontalMargin = resources.getDimensionPixelSize(R.dimen.shortcut_card_horizontal_margin)
             val cardPadding = resources.getDimensionPixelSize(R.dimen.shortcut_card_content_padding)
+            val keepTogetherPhrases = resources.getStringArray(R.array.shortcut_title_keep_together_phrases).toList()
             items.forEachIndexed { index, item ->
                 val card = MaterialCardView(requireContext()).apply {
                     layoutParams = GridLayout.LayoutParams().apply {
@@ -421,9 +423,9 @@ class ShortCuts: Fragment() {
                 }
 
                 val textView = android.widget.TextView(requireContext()).apply {
-                    text = item.title
                     gravity = Gravity.CENTER
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f) // 使用 sp 單位，支援螢幕縮放
+                    setShortcutCardTitle(item.title, keepTogetherPhrases)
                     layoutParams = FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,
                         ViewGroup.LayoutParams.WRAP_CONTENT,
