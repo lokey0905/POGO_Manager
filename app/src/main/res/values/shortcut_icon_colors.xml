@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cached shortcut bitmaps use the same opaque palette in day and night modes. -->
+    <color name="pinned_shortcut_background">@android:color/white</color>
+    <color name="pinned_shortcut_foreground">@android:color/black</color>
+</resources>

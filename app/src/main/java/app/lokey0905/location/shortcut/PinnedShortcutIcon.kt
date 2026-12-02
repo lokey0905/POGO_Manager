@@ -9,25 +9,21 @@ import android.graphics.Canvas
 import android.graphics.drawable.Icon
 import androidx.annotation.DrawableRes
 import androidx.appcompat.content.res.AppCompatResources
-import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.drawable.DrawableCompat
-import com.google.android.material.color.MaterialColors
+import app.lokey0905.location.R
 
 /**
- * Use the pre-rendered bitmap workaround on MIUI for resource vectors without bounds.
- * Other launchers receive the original resource, without a baked-in theme or extra inset.
+ * Render a theme-independent bitmap for every launcher. Shared vector resources keep their
+ * theme tint inside the app, but the launcher receives pixels instead of theme attributes.
+ * This also avoids MIUI's vector conversion without bounds.
  *
- * MIUI rendering throws [Resources.NotFoundException] for invalid resources instead of pinning a blank icon.
+ * Throws [Resources.NotFoundException] for invalid resources instead of pinning a blank icon.
  */
 fun createPinnedShortcutIcon(
     context: Context,
     @DrawableRes iconResource: Int,
     shortcutManager: ShortcutManager
 ): Icon {
-    if (!hasMiuiSecurityCore(context)) {
-        return Icon.createWithResource(context, iconResource)
-    }
-
     val drawable = AppCompatResources.getDrawable(context, iconResource)?.mutate()
         ?: throw Resources.NotFoundException("Shortcut icon resource $iconResource was not found")
     val geometry = shortcutIconGeometry(
@@ -36,20 +32,15 @@ fun createPinnedShortcutIcon(
         drawable.intrinsicWidth,
         drawable.intrinsicHeight
     )
-    val background = MaterialColors.getColor(
-        context,
-        com.google.android.material.R.attr.colorSurface,
-        "PinnedShortcutIcon"
-    )
-    val foreground = MaterialColors.getColor(
-        context,
-        com.google.android.material.R.attr.colorOnSurface,
-        "PinnedShortcutIcon"
-    )
+    // The launcher caches this bitmap. Do not bake the current night/dynamic theme into it.
+    // An opaque light backing keeps the glyph legible even if the launcher adds no background.
+    val background = context.getColor(R.color.pinned_shortcut_background)
+    val foreground = context.getColor(R.color.pinned_shortcut_foreground)
     val bitmap = Bitmap.createBitmap(geometry.size, geometry.size, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
-    canvas.drawColor(ColorUtils.setAlphaComponent(background, 255))
-    DrawableCompat.setTint(drawable, ColorUtils.setAlphaComponent(foreground, 255))
+    canvas.drawColor(background)
+    // Override colorControlNormal on this mutated instance, not the app's shared resource state.
+    DrawableCompat.setTint(drawable, foreground)
     drawable.alpha = 255
     drawable.setBounds(geometry.left, geometry.top, geometry.right, geometry.bottom)
     drawable.draw(canvas)

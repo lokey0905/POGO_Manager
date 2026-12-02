@@ -22,8 +22,8 @@ internal fun shortcutIconGeometry(
     fun safeMaximum(value: Int) = if (value > 0) value.coerceAtMost(256) else 96
 
     val size = min(safeMaximum(maxWidth), safeMaximum(maxHeight))
-    // Keep the glyph clear of launcher masks without changing its aspect ratio.
-    val inset = size / 6
+    // The vectors already have internal whitespace; avoid shrinking them with a second large inset.
+    val inset = size / 12
     val available = size - inset * 2
     val hasIntrinsicSize = intrinsicWidth > 0 && intrinsicHeight > 0
     val sourceWidth = if (hasIntrinsicSize) intrinsicWidth.toDouble() else 1.0

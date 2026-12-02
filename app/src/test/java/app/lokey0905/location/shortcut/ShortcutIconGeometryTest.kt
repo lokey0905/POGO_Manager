@@ -6,9 +6,9 @@ import org.junit.Test
 
 class ShortcutIconGeometryTest {
     @Test
-    fun squareGlyphHasSafeInsets() {
+    fun squareGlyphHasReducedInsets() {
         assertEquals(
-            ShortcutIconGeometry(96, 16, 16, 80, 80),
+            ShortcutIconGeometry(96, 8, 8, 88, 88),
             shortcutIconGeometry(96, 96, 24, 24)
         )
     }
@@ -16,7 +16,7 @@ class ShortcutIconGeometryTest {
     @Test
     fun wideGlyphPreservesAspectRatioAndIsCentered() {
         assertEquals(
-            ShortcutIconGeometry(96, 16, 32, 80, 64),
+            ShortcutIconGeometry(96, 8, 28, 88, 68),
             shortcutIconGeometry(96, 96, 48, 24)
         )
     }
@@ -24,7 +24,7 @@ class ShortcutIconGeometryTest {
     @Test
     fun tallGlyphPreservesAspectRatioAndIsCentered() {
         assertEquals(
-            ShortcutIconGeometry(96, 32, 16, 64, 80),
+            ShortcutIconGeometry(96, 28, 8, 68, 88),
             shortcutIconGeometry(96, 96, 24, 48)
         )
     }
@@ -48,9 +48,17 @@ class ShortcutIconGeometryTest {
 
     @Test
     fun missingIntrinsicSizeFallsBackToASquare() {
-        val expected = ShortcutIconGeometry(96, 16, 16, 80, 80)
+        val expected = ShortcutIconGeometry(96, 8, 8, 88, 88)
         assertEquals(expected, shortcutIconGeometry(96, 96, -1, -1))
         assertEquals(expected, shortcutIconGeometry(96, 96, 24, 0))
+    }
+
+    @Test
+    fun cappedLargeBitmapKeepsReducedInsets() {
+        assertEquals(
+            ShortcutIconGeometry(256, 21, 21, 235, 235),
+            shortcutIconGeometry(Int.MAX_VALUE, Int.MAX_VALUE, 24, 24)
+        )
     }
 
     @Test
