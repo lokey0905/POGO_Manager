@@ -45,6 +45,7 @@ import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AlertDialog
 import androidx.activity.OnBackPressedCallback
 import androidx.core.os.bundleOf
 import androidx.core.view.WindowCompat
@@ -65,6 +66,7 @@ import app.lokey0905.location.fragment.ShortCuts
 import app.lokey0905.location.navigation.MainTab
 import app.lokey0905.location.navigation.TabNavigationState
 import app.lokey0905.location.shortcut.migratePinnedShortcutIcons
+import app.lokey0905.location.ui.shouldShowLocationAccuracyPrompt
 import app.lokey0905.location.update.ManagerUpdateCheck
 import app.lokey0905.location.update.ManagerUpdateRepository
 import app.lokey0905.location.update.ManagerUpdateResult
@@ -95,6 +97,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private var managerUpdateJob: Job? = null
     private var lastManagerUpdateFailure: ManagerUpdateResult? = null
+    private var locationAccuracyDialog: AlertDialog? = null
+    private var locationAccuracyCheckInFlight = false
+    private var locationAccuracyHostResumed = false
+    private var locationAccuracyResumeGeneration = 0
 
     private companion object {
         const val STATE_TAB_HISTORY = "main_tab_history"
@@ -322,10 +328,18 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        // LifecycleRegistry may still be STARTED until this onResume callback returns.
+        locationAccuracyHostResumed = true
+        locationAccuracyResumeGeneration++
 
         val locationManager = getSystemService(LOCATION_SERVICE) as LocationManager
         val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this)
         checkLocationAccuracy(locationManager, sharedPreferences)
+    }
+
+    override fun onPause() {
+        locationAccuracyHostResumed = false
+        super.onPause()
     }
 
     override fun onStart() {
@@ -338,6 +352,12 @@ class MainActivity : AppCompatActivity() {
         val intent = Intent(this, IsolatedService::class.java)
         /*Binding to an isolated service */
         applicationContext.bindService(intent, mIsolatedServiceConnection, BIND_AUTO_CREATE)
+    }
+
+    override fun onDestroy() {
+        locationAccuracyDialog?.dismiss()
+        locationAccuracyDialog = null
+        super.onDestroy()
     }
 
     fun magiskCheck() {
@@ -460,8 +480,7 @@ class MainActivity : AppCompatActivity() {
         locationManager: LocationManager,
         sharedPreferences: SharedPreferences
     ) {
-        val checkLocationAccuracy = sharedPreferences.getBoolean("location_accuracy_check", false)
-        if (checkLocationAccuracy) {
+        if (locationAccuracyCheckInFlight || !canShowLocationAccuracyPrompt(sharedPreferences)) {
             return
         }
 
@@ -471,29 +490,32 @@ class MainActivity : AppCompatActivity() {
 
         if (isGooglePlayServicesAvailable()) {
             val settingsClient = LocationServices.getSettingsClient(this)
+            val requestGeneration = locationAccuracyResumeGeneration
+            locationAccuracyCheckInFlight = true
             settingsClient.isGoogleLocationAccuracyEnabled
-                .addOnSuccessListener { enabled ->
-                    val shouldShow = enabled || wifiScanEnabled || bleScanEnabled
+                .addOnCompleteListener { result ->
+                    locationAccuracyCheckInFlight = false
+                    // A permission sheet or another activity may have paused us while checking.
+                    if (!canShowLocationAccuracyPrompt(sharedPreferences)) return@addOnCompleteListener
+                    if (requestGeneration != locationAccuracyResumeGeneration) {
+                        checkLocationAccuracy(locationManager, sharedPreferences)
+                        return@addOnCompleteListener
+                    }
+                    val currentWifiScanEnabled = isWifiScanAlwaysEnabled()
+                    val currentBleScanEnabled = isBleScanAlwaysEnabled()
+                    val enabled = if (result.isSuccessful) result.result else null
+                    if (!result.isSuccessful) {
+                        Log.w(TAG, "Google location accuracy check failed", result.exception)
+                    }
+                    val shouldShow =
+                        enabled == true || currentWifiScanEnabled || currentBleScanEnabled ||
+                            (enabled == null && locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER))
                     if (shouldShow) {
                         showLocationAccuracyDialog(
                             sharedPreferences,
                             enabled,
-                            wifiScanEnabled,
-                            bleScanEnabled
-                        )
-                    }
-                }
-                .addOnFailureListener { e ->
-                    Log.w(TAG, "Google location accuracy check failed", e)
-                    val shouldShow =
-                        wifiScanEnabled || bleScanEnabled ||
-                            locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
-                    if (shouldShow) {
-                        showLocationAccuracyDialog(
-                            sharedPreferences,
-                            null,
-                            wifiScanEnabled,
-                            bleScanEnabled
+                            currentWifiScanEnabled,
+                            currentBleScanEnabled
                         )
                     }
                 }
@@ -514,12 +536,22 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun canShowLocationAccuracyPrompt(sharedPreferences: SharedPreferences): Boolean =
+        shouldShowLocationAccuracyPrompt(
+            promptDisabled = sharedPreferences.getBoolean("location_accuracy_check", false),
+            activityResumed = locationAccuracyHostResumed,
+            activityClosing = isFinishing || isDestroyed,
+            dialogShowing = locationAccuracyDialog?.isShowing == true
+        )
+
     private fun showLocationAccuracyDialog(
         sharedPreferences: SharedPreferences,
         googleAccuracyEnabled: Boolean?,
         wifiScanEnabled: Boolean,
         bleScanEnabled: Boolean
     ) {
+        // Recheck at the display boundary, including asynchronous callbacks and preference changes.
+        if (!canShowLocationAccuracyPrompt(sharedPreferences)) return
         val accuracyStatus = when (googleAccuracyEnabled) {
             true -> getString(R.string.status_enabled)
             false -> getString(R.string.status_disabled)
@@ -544,7 +576,7 @@ class MainActivity : AppCompatActivity() {
             getString(R.string.dialogCheckLocationAccuracyMessage)
         )
 
-        MaterialAlertDialogBuilder(this@MainActivity)
+        val dialog = MaterialAlertDialogBuilder(this@MainActivity)
             .setTitle(getString(R.string.dialogCheckLocationAccuracyTitle))
             .setMessage(statusMessage)
             .apply {
@@ -555,14 +587,14 @@ class MainActivity : AppCompatActivity() {
                         bleScanEnabled
                     )
                 }
-                setNeutralButton(resources.getString(R.string.cancel)) { _, _ ->
+                setNegativeButton(resources.getString(R.string.cancel)) { _, _ ->
                     Toast.makeText(
                         context,
                         getString(R.string.cancelOperation),
                         Toast.LENGTH_SHORT
                     ).show()
                 }
-                setNegativeButton(resources.getString(R.string.doNotShowAgain)) { _, _ ->
+                setNeutralButton(resources.getString(R.string.doNotShowAgain)) { _, _ ->
                     sharedPreferences.edit { putBoolean("location_accuracy_check", true) }
                     Snackbar.make(
                         findViewById(R.id.fragment_container_view),
@@ -573,7 +605,12 @@ class MainActivity : AppCompatActivity() {
                     }.show()
                 }
             }
-            .show()
+            .create()
+        locationAccuracyDialog = dialog
+        dialog.setOnDismissListener {
+            if (locationAccuracyDialog === dialog) locationAccuracyDialog = null
+        }
+        dialog.show()
     }
 
     private fun isWifiScanAlwaysEnabled(): Boolean {
