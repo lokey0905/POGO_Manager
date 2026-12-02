@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">PoGo管理器【老K刷機工場】</string>
     <string name="app_name_short">PoGo管理器</string>
+    <string name="home_subtitle">老K刷機工場</string>
     <string name="pokemon">寶可夢</string>
     <string name="pokemonAppList">寶可夢 APP 列表</string>
     <string name="mh_now">魔物獵人</string>

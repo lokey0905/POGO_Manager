@@ -19,7 +19,7 @@
             android:layout_width="match_parent"
             android:layout_height="?collapsingToolbarLayoutLargeSize"
             app:layout_scrollFlags="scroll|exitUntilCollapsed"
-            app:subtitle="@string/app_name"
+            app:subtitle="@string/home_subtitle"
             app:title="@string/app_name_short"
             app:titleCollapseMode="scale">
 

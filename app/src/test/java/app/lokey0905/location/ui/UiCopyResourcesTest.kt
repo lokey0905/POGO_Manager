@@ -21,6 +21,30 @@ class UiCopyResourcesTest {
     }
 
     @Test
+    fun homeSubtitleDoesNotRepeatTheAppNameInEitherOrientation() {
+        val main = strings("strings.xml")
+        assertEquals("老K刷機工場", main.getValue("home_subtitle"))
+        assertEquals("PoGo管理器【老K刷機工場】", main.getValue("app_name"))
+        assertEquals("PoGo管理器", main.getValue("app_name_short"))
+        listOf("layout", "layout-land").forEach { directory ->
+            val path = "src/main/res/$directory/fragment_home.xml"
+            val file = listOf(File(path), File("app", path)).first { it.isFile }
+            val parser = DocumentBuilderFactory.newInstance().apply {
+                isNamespaceAware = true
+                setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
+            }.newDocumentBuilder()
+            val toolbars = parser.parse(file).getElementsByTagName(
+                "com.google.android.material.appbar.SubtitleCollapsingToolbarLayout"
+            )
+            assertEquals(directory, 1, toolbars.length)
+            val toolbar = toolbars.item(0) as Element
+            val appNamespace = "http://schemas.android.com/apk/res-auto"
+            assertEquals(directory, "@string/home_subtitle", toolbar.getAttributeNS(appNamespace, "subtitle"))
+            assertEquals(directory, "@string/app_name_short", toolbar.getAttributeNS(appNamespace, "title"))
+        }
+    }
+
+    @Test
     fun gamePageTitlesUseTheSameAppListStyle() {
         val main = strings("strings.xml")
         val catalog = strings("catalog_strings.xml")
