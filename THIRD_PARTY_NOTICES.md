@@ -125,12 +125,12 @@ These SDKs/libraries are actual Gradle dependencies, not third-party apps that a
 
 The license restricts use of substantial portions to connection with OneSignal services. This document does not waive that condition or change the SDK's license terms.
 
-### Protocol Buffers Java lite 4.34.1
+### Protocol Buffers Java lite 4.36.2
 
 - Project: [Protocol Buffers](https://github.com/protocolbuffers/protobuf)
 - **Copyright 2008 Google Inc.  All rights reserved.**
-- License: **BSD-3-Clause**, verified against the Maven parent and upstream tag v34.1.
-- [Full notice and license](LICENSES/Protobuf-4.34.1.txt).
+- License: **BSD-3-Clause**, verified against the [Maven parent](https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-parent/4.36.2/protobuf-parent-4.36.2.pom) and [upstream tag v36.2](https://github.com/protocolbuffers/protobuf/blob/v36.2/LICENSE).
+- [Full notice and license](LICENSES/Protobuf-4.34.1.txt). The existing filename is retained: its complete text also matches v36.2 after line-ending normalization.
 
 This describes the runtime library, not the provenance of POGO Manager's own protocol schema files.
 
@@ -153,8 +153,8 @@ Copyright 2016-2024 JetBrains s.r.o and contributors
 
 ### Google Mobile Ads and Play services Location
 
-- Dependencies: `com.google.android.gms:play-services-ads:25.2.0` and `com.google.android.gms:play-services-location:21.3.0`.
-- The official [Ads POM](https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-ads/25.2.0/play-services-ads-25.2.0.pom) and [Location POM](https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-location/21.3.0/play-services-location-21.3.0.pom) reference the [Android SDK License Agreement](https://developer.android.com/studio/terms).
+- Dependencies: `com.google.android.gms:play-services-ads:25.5.0` and `com.google.android.gms:play-services-location:21.4.0`.
+- The official [Ads POM](https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-ads/25.5.0/play-services-ads-25.5.0.pom) and [Location POM](https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-location/21.4.0/play-services-location-21.4.0.pom) reference the [Android SDK License Agreement](https://developer.android.com/studio/terms).
 - See also [Mobile Ads SDK terms](https://developers.google.com/admob/android/terms).
 
 These SDKs are **not described as Apache-2.0 libraries**. Their included open-source components have separate notices, available in the AAR third_party_licenses resources. These resources are not automatically included by adding this Markdown file. Compliance with the applicable SDK distribution terms and notice delivery requirements has not been fully verified; see the [distribution limits below](#unresolved-included-material-and-distribution-limits).
