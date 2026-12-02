@@ -58,7 +58,6 @@
                     android:layout_gravity="fill_horizontal|top"
                     android:layout_columnWeight="1"
                     android:layout_margin="@dimen/home_card_margin"
-                    android:checkable="true"
                     android:clickable="true"
                     android:focusable="true"
                     app:cardCornerRadius="16dp">
@@ -142,7 +141,6 @@
                     android:layout_gravity="fill_horizontal|top"
                     android:layout_columnWeight="1"
                     android:layout_margin="@dimen/home_card_margin"
-                    android:checkable="true"
                     android:clickable="true"
                     android:focusable="true"
                     app:cardCornerRadius="16dp">

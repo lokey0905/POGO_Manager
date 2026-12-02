@@ -414,7 +414,6 @@ class ShortCuts: Fragment() {
                     minimumHeight = resources.getDimensionPixelSize(R.dimen.shortcut_card_min_height)
                     isClickable = true
                     isFocusable = true
-                    isCheckable = true
                     setContentPadding(cardPadding, cardPadding, cardPadding, cardPadding)
                     setOnClickListener {
                         handleDownloadItemClick(item)

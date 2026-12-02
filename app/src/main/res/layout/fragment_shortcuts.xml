@@ -78,7 +78,6 @@
                         android:layout_marginRight="@dimen/shortcut_card_horizontal_margin"
                         android:layout_marginBottom="@dimen/shortcut_card_margin"
                         android:layout_columnWeight="1"
-                        android:checkable="true"
                         android:clickable="true"
                         android:focusable="true"
                         app:contentPadding="@dimen/shortcut_card_content_padding">
@@ -116,7 +115,6 @@
                         android:layout_marginRight="@dimen/shortcut_card_horizontal_margin"
                         android:layout_marginBottom="@dimen/shortcut_card_margin"
                         android:layout_columnWeight="1"
-                        android:checkable="true"
                         android:clickable="true"
                         android:focusable="true"
                         app:contentPadding="@dimen/shortcut_card_content_padding">
@@ -154,7 +152,6 @@
                         android:layout_marginRight="@dimen/shortcut_card_horizontal_margin"
                         android:layout_marginBottom="@dimen/shortcut_card_margin"
                         android:layout_columnWeight="1"
-                        android:checkable="true"
                         android:clickable="true"
                         android:focusable="true"
                         app:contentPadding="@dimen/shortcut_card_content_padding">
@@ -193,7 +190,6 @@
                         android:layout_marginRight="@dimen/shortcut_card_horizontal_margin"
                         android:layout_marginBottom="@dimen/shortcut_card_margin"
                         android:layout_columnWeight="1"
-                        android:checkable="true"
                         android:clickable="true"
                         android:focusable="true"
                         app:contentPadding="@dimen/shortcut_card_content_padding">
@@ -231,7 +227,6 @@
                         android:layout_marginRight="@dimen/shortcut_card_horizontal_margin"
                         android:layout_marginBottom="@dimen/shortcut_card_margin"
                         android:layout_columnWeight="1"
-                        android:checkable="true"
                         android:clickable="true"
                         android:focusable="true"
                         app:contentPadding="@dimen/shortcut_card_content_padding">
@@ -269,7 +264,6 @@
                         android:layout_marginRight="@dimen/shortcut_card_horizontal_margin"
                         android:layout_marginBottom="@dimen/shortcut_card_margin"
                         android:layout_columnWeight="1"
-                        android:checkable="true"
                         android:clickable="true"
                         android:focusable="true"
                         app:contentPadding="@dimen/shortcut_card_content_padding">
@@ -307,7 +301,6 @@
                         android:layout_marginRight="@dimen/shortcut_card_horizontal_margin"
                         android:layout_marginBottom="@dimen/shortcut_card_margin"
                         android:layout_columnWeight="1"
-                        android:checkable="true"
                         android:clickable="true"
                         android:focusable="true"
                         app:contentPadding="@dimen/shortcut_card_content_padding">
@@ -364,7 +357,6 @@
                         android:layout_marginRight="@dimen/shortcut_card_horizontal_margin"
                         android:layout_marginBottom="@dimen/shortcut_card_margin"
                         android:layout_columnWeight="1"
-                        android:checkable="true"
                         android:clickable="true"
                         android:focusable="true"
                         app:contentPadding="@dimen/shortcut_card_content_padding">
@@ -402,7 +394,6 @@
                         android:layout_marginRight="@dimen/shortcut_card_horizontal_margin"
                         android:layout_marginBottom="@dimen/shortcut_card_margin"
                         android:layout_columnWeight="1"
-                        android:checkable="true"
                         android:clickable="true"
                         android:focusable="true"
                         app:contentPadding="@dimen/shortcut_card_content_padding">
@@ -440,7 +431,6 @@
                         android:layout_marginRight="@dimen/shortcut_card_horizontal_margin"
                         android:layout_marginBottom="@dimen/shortcut_card_margin"
                         android:layout_columnWeight="1"
-                        android:checkable="true"
                         android:clickable="true"
                         android:focusable="true"
                         app:contentPadding="@dimen/shortcut_card_content_padding">
@@ -478,7 +468,6 @@
                         android:layout_marginRight="@dimen/shortcut_card_horizontal_margin"
                         android:layout_marginBottom="@dimen/shortcut_card_margin"
                         android:layout_columnWeight="1"
-                        android:checkable="true"
                         android:clickable="true"
                         android:focusable="true"
                         app:contentPadding="@dimen/shortcut_card_content_padding">
@@ -516,7 +505,6 @@
                         android:layout_marginRight="@dimen/shortcut_card_horizontal_margin"
                         android:layout_marginBottom="@dimen/shortcut_card_margin"
                         android:layout_columnWeight="1"
-                        android:checkable="true"
                         android:clickable="true"
                         android:focusable="true"
                         app:contentPadding="@dimen/shortcut_card_content_padding">
@@ -554,7 +542,6 @@
                         android:layout_marginRight="@dimen/shortcut_card_horizontal_margin"
                         android:layout_marginBottom="@dimen/shortcut_card_margin"
                         android:layout_columnWeight="1"
-                        android:checkable="true"
                         android:clickable="true"
                         android:focusable="true"
                         app:contentPadding="@dimen/shortcut_card_content_padding">
