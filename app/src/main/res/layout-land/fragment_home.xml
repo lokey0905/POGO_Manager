@@ -59,8 +59,7 @@
                     android:layout_columnWeight="1"
                     android:layout_margin="@dimen/home_card_margin"
                     android:clickable="true"
-                    android:focusable="true"
-                    app:cardCornerRadius="16dp">
+                    android:focusable="true">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -142,8 +141,7 @@
                     android:layout_columnWeight="1"
                     android:layout_margin="@dimen/home_card_margin"
                     android:clickable="true"
-                    android:focusable="true"
-                    app:cardCornerRadius="16dp">
+                    android:focusable="true">
 
                     <LinearLayout
                         android:layout_width="match_parent"

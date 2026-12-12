@@ -71,8 +71,7 @@
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/version_compatibility_card"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        app:cardCornerRadius="16dp">
+                        android:layout_height="wrap_content">
 
                         <LinearLayout
                             android:id="@+id/version_compatibility_content"
@@ -998,7 +997,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:textSize="16sp"
+                        android:textAppearance="?attr/textAppearanceTitleSmall"
                         android:textColor="?attr/colorPrimary"
                         android:text="@string/InjectionToolsDownloadWarning" />
 
@@ -1438,7 +1437,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:textSize="16sp"
+                        android:textAppearance="?attr/textAppearanceTitleSmall"
                         android:textColor="?attr/colorPrimary"
                         android:text="@string/shortcutsTitle_download" />
 
