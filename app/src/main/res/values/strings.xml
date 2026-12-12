@@ -119,8 +119,6 @@
     <string name="dialogDownloadTitle">即將開始下載</string>
     <string name="dialogDownloadMessage">請在網頁點擊【Download】／【Download APK】或【下載】按鈕以下載 APK</string>
     <string name="dialogDownloadDetectorMessage">您尚未安裝測試 App，即將下載測試 App，是否要下載</string>
-    <string name="dialogVersionTooHighTitle">偵測到版本過高</string>
-    <string name="dialogVersionTooHighMessage">請嘗試降版本或使用測試版本自動抓</string>
     <string name="dialogUpdateAvailableTitle">偵測到有新版本</string>
     <string name="dialogUpdateAvailableManagerMessage">建議更新至最新版本以取得最佳體驗，是否要更新管理器？</string>
     <string name="dialogUpdateAvailablePokMessage">建議更新至最新版本以取得最佳體驗，請手動點擊【更新】按鈕更新 App</string>

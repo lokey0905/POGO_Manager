@@ -537,24 +537,6 @@ class AppsMHN : Fragment() {
                             "${mhnInstallVersion.text} ${resources.getString(R.string.versionTooHigh)}"
                         if (mhnDownloadButton.isEnabled)
                             mhnDownloadButton.isEnabled = false
-
-                        if (showDialogs && isResumed && !isHidden) MaterialAlertDialogBuilder(requireContext())
-                            .setTitle(resources.getString(R.string.dialogVersionTooHighTitle))
-                            .setMessage(resources.getString(R.string.dialogVersionTooHighMessage))
-                            .setNeutralButton(R.string.ok) { _, _ -> }
-                            .setNegativeButton("如何降版") { _, _ ->
-                                showAlertDialog(
-                                    resources.getString(R.string.dialogVersionTooHighTitle),
-                                    "1. 請先移除較新版本的魔物獵人 \n2. 重新下載支援版本寶可夢 \n3. 重啟手機嘗試啟動"
-                                )
-                            }
-                            .setPositiveButton("使用測試版") { _, _ ->
-                                PreferenceManager.getDefaultSharedPreferences(requireContext())
-                                    .edit().putBoolean("mhntools_testversion", true).apply()
-                                mhnTestVersion = true
-                                refreshLocalAppState?.invoke()
-                            }
-                            .show()
                     }
 
                     needUpdate -> {
