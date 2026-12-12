@@ -31,14 +31,11 @@
             tools:viewBindingType="com.google.android.material.navigation.NavigationBarView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/colorSurface"
-            android:elevation="8dp"
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
             android:paddingTop="4dp"
             android:paddingBottom="4dp"
             app:itemHorizontalTranslationEnabled="false"
-            app:itemRippleColor="?attr/colorSecondaryContainer"
             app:labelVisibilityMode="labeled"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -46,24 +43,4 @@
             app:menu="@menu/nav" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <!--com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/shoppe"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_marginEnd="16dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:srcCompat="@drawable/ic_baseline_shopping_bag_24"
-        tools:layout_editor_absoluteY="490dp" />
-
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fab"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_marginEnd="16dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:srcCompat="@android:drawable/ic_dialog_email"
-        tools:layout_editor_absoluteY="584dp" /-->
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
