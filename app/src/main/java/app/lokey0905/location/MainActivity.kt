@@ -580,7 +580,7 @@ class MainActivity : AppCompatActivity() {
             .setTitle(getString(R.string.dialogCheckLocationAccuracyTitle))
             .setMessage(statusMessage)
             .apply {
-                setPositiveButton(resources.getString(R.string.ok)) { _, _ ->
+                setPositiveButton(resources.getString(R.string.dialogCheckLocationAccuracyPositive)) { _, _ ->
                     openLocationAccuracyRelatedSettings(
                         googleAccuracyEnabled,
                         wifiScanEnabled,

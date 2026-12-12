@@ -25,7 +25,7 @@
     <string name="downloadAgain">重新下載</string>
     <string name="downloadProblem">無法正常下載</string>
     <string name="update">更新</string>
-    <string name="updateContent">更新內容:</string>
+    <string name="updateContent">更新內容：</string>
     <string name="checkUpdate">檢查更新</string>
     <string name="unlockPremium">解鎖付費版本</string>
     <string name="location">定位</string>
@@ -71,8 +71,8 @@
     <string name="unsupportedDevices">不支援的設備</string>
     <string name="unsupportedDevicesPokeAres">已禁止在非三星裝置下載三星版本寶可夢\n若仍要下載，請至設定中開啟「允許下載三星版本寶可夢」選項</string>
 
-    <string name="checkTitle_DetectLocationStatus">系統取得定位位置:</string>
-    <string name="checkTitle_deviceIsRoot">偵測ROOT環境:</string>
+    <string name="checkTitle_DetectLocationStatus">系統取得定位位置：</string>
+    <string name="checkTitle_deviceIsRoot">偵測ROOT環境：</string>
     <string name="check_button">檢測定位與設備</string>
     <string name="check_devicesAPI">檢測設備完整性</string>
     <string name="check_appList">設備環境測試</string>
@@ -109,12 +109,12 @@
     <string name="locationAccuracyActivity2">開關捷徑</string>
 
     <string name="format_installApps">發現 %1$d 個APP可更新</string>
-    <string name="format_newerVersion">支援版本: %1$s</string>
-    <string name="format_newerVersion_other">支援版本: %1$s %2$s</string>
-    <string name="format_installVersion">安裝版本: %1$s</string>
-    <string name="format_installVersion_other">安裝版本: %1$s %2$s</string>
-    <string name="format_newerVersion_Gps32">支援版本: 已修改無廣告版本</string>
-    <string name="format_newerVersion_Gps64">支援版本: 已修改無廣告版本(64位元)</string>
+    <string name="format_newerVersion">支援版本：%1$s</string>
+    <string name="format_newerVersion_other">支援版本：%1$s %2$s</string>
+    <string name="format_installVersion">安裝版本：%1$s</string>
+    <string name="format_installVersion_other">安裝版本：%1$s %2$s</string>
+    <string name="format_newerVersion_Gps32">支援版本：已修改無廣告版本</string>
+    <string name="format_newerVersion_Gps64">支援版本：已修改無廣告版本(64位元)</string>
 
     <string name="dialogDownloadTitle">即將開始下載</string>
     <string name="dialogDownloadMessage">請在網頁點擊【Download】／【Download APK】或【下載】按鈕以下載 APK</string>
@@ -127,24 +127,25 @@
     <string name="dialogUpdateDetectedVersion">偵測到新版本 %1$s -&gt; %2$s</string>
     <string name="dialogIsLatestVersion">已經是最新版本</string>
     <string name="dialogAboutInfo">免責聲明：\n本應用程式所提供的相關檔案皆從網路公開資源搜尋取得，檔案版權不歸本項目所有。\n\nPokémon GO、Monster Hunter NOW 及其相關商標為各自版權所有者之財產，與本項目無任何隸屬或授權關係。\n\n本應用僅作為檔案管理工具使用，使用者須自行承擔使用風險。</string>
-    <string name="dialogAboutMaker">軟體作者:lokey0905 \n圖示作者:梧銳#4486</string>
+    <string name="dialogAboutMaker">軟體作者：lokey0905\n圖示作者：梧銳#4486</string>
     <string name="dialogAdNotReadyTitle">發生一些錯誤</string>
     <string name="dialogAdNotReadyMessage">操作過快或網路不穩，請 5 秒後再試</string>
     <string name="dialogCheckLocationAccuracyTitle">偵測到精確定位設定</string>
+    <string name="dialogCheckLocationAccuracyPositive">前往設定</string>
     <string name="dialogCheckLocationAccuracyMessage">偵測到精確定位已開啟，建議前往關閉以避免模擬定位跳轉，是否前往關閉？\n\n若已關閉定位精確度可忽略此訊息</string>
     <string name="dialogDownloadOfficialMessage">請選擇下載方式：在 Play 商店下載或直接下載 APK</string>
     <string name="dialogInstallSamsungStoreTitle">尚未安裝三星應用商店</string>
     <string name="dialogInstallSamsungStoreMessage">檢測到設備尚未安裝三星應用商店，若無安裝可能導致部分功能無法正常運作，是否前往下載安裝?</string>
 
-    <string name="androidDevices">裝置名稱:</string>
-    <string name="androidVersion">系統版本:</string>
-    <string name="androidAbi">系統架構:</string>
-    <string name="androidRamSize">記憶體大小:</string>
-    <string name="androidARM64Supper">軟體支援:</string>
+    <string name="androidDevices">裝置名稱：</string>
+    <string name="androidVersion">系統版本：</string>
+    <string name="androidAbi">系統架構：</string>
+    <string name="androidRamSize">記憶體大小：</string>
+    <string name="androidARM64Supper">軟體支援：</string>
     <string name="androidARM64SupperTrue">完整支援 Pokemod &amp; PGTools\n完整支援魔物獵人</string>
     <string name="androidARM64SupperFalse">不支援 Pokemod &amp; PGTools\n不支援魔物獵人</string>
 
-    <string name="appsMHNPage_supportVersion_MHNTools">MHNTools支援版本: </string>
+    <string name="appsMHNPage_supportVersion_MHNTools">MHNTools支援版本：</string>
     <string name="appsMHNPage_MHNTitle">原版魔物獵人客戶端</string>
     <string name="appsMHNPage_MHNAPPName">MH Now【魔物獵人】</string>
     <string name="appsMHNPage_MHNToolsTitle">魔物獵人修改工具</string>
@@ -160,13 +161,13 @@
 
     <string name="appsPokePage_supportVersion">支援版本</string>
     <string name="appsPokePage_supportVersion_textfield">選擇下載版本</string>
-    <string name="appsPokePage_supportVersion_pokemon">Pokémon GO 版本: </string>
+    <string name="appsPokePage_supportVersion_pokemon">Pokémon GO 版本：</string>
     <string name="appsPokePage_supportVersion_pokemon_min">Pokémon 最低版本：</string>
-    <string name="appsPokePage_supportVersion_polygon">Polygon 支援版本: </string>
-    <string name="appsPokePage_supportVersion_PGSharpRoot">PGSharp Root 支援版本: </string>
-    <string name="appsPokePage_supportVersion_PGTools">PGTools 支援版本: </string>
-    <string name="appsPokePage_supportVersion_PGToolsTest">PGTools 測試版支援版本: </string>
-    <string name="appsPokePage_supportVersion_Pokemod">Pokemod 支援版本: </string>
+    <string name="appsPokePage_supportVersion_polygon">Polygon 支援版本：</string>
+    <string name="appsPokePage_supportVersion_PGSharpRoot">PGSharp Root 支援版本：</string>
+    <string name="appsPokePage_supportVersion_PGTools">PGTools 支援版本：</string>
+    <string name="appsPokePage_supportVersion_PGToolsTest">PGTools 測試版支援版本：</string>
+    <string name="appsPokePage_supportVersion_Pokemod">Pokemod 支援版本：</string>
     <string name="compatibility_title">版本相容性</string>
     <string name="compatibility_target_version">目標 Pokémon GO 版本</string>
     <string name="compatibility_show_all_versions">查看全部支援版本</string>

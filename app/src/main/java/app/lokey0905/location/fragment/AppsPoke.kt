@@ -1664,11 +1664,11 @@ class AppsPoke : Fragment() {
                     if (minVersion != "ERROR" && minVersion.isNotBlank()) {
                         pokemonMinVersion = minVersion
                         view.findViewById<TextView>(R.id.supportVersion_pokemon_min).text =
-                            "${getString(R.string.appsPokePage_supportVersion_pokemon_min)} $minVersion"
+                            "${getString(R.string.appsPokePage_supportVersion_pokemon_min)}$minVersion"
                     } else {
                         if (pokemonMinVersion.isBlank()) {
                             view.findViewById<TextView>(R.id.supportVersion_pokemon_min).text =
-                                "${getString(R.string.appsPokePage_supportVersion_pokemon_min)} ${getString(R.string.versionCheckFailedShort)}"
+                                "${getString(R.string.appsPokePage_supportVersion_pokemon_min)}${getString(R.string.versionCheckFailedShort)}"
                         }
                         markVersionCheckFailed(VersionCheckSource.POKEMON_MINIMUM)
                     }
