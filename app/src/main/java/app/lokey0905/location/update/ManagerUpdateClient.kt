@@ -1,5 +1,9 @@
 package app.lokey0905.location.update
 
+import androidx.core.text.HtmlCompat
+import app.lokey0905.location.version.compareVersions
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import org.json.JSONException
 import org.json.JSONObject
 import org.json.JSONTokener
@@ -25,20 +29,19 @@ internal sealed interface ManagerUpdateResult {
     data class NetworkError(val reason: UpdateNetworkFailure) : ManagerUpdateResult
 }
 
-internal enum class UpdateNetworkFailure { DNS, TIMEOUT, TLS, CONNECTION }
+internal enum class UpdateNetworkFailure { OFFLINE, DNS, TIMEOUT, TLS, CONNECTION }
 
 private const val MINIMUM_RETRY_MILLIS = 60_000L
 private const val SUCCESS_CHECK_INTERVAL_MILLIS = 3_600_000L
 private const val MAX_RELEASE_BYTES = 512 * 1024
 private const val MAX_ERROR_BYTES = 16 * 1024
-private val releaseTagPattern = Regex("[vV]?([0-9]+(?:\\.[0-9]+)*)")
 
 internal fun parseManagerRelease(body: String): ManagerUpdateResult.Release? {
     val release = parseObject(body) ?: return null
     // A display title must not override an existing, but unusable, release tag.
     val tag = release.opt(if (release.has("tag_name")) "tag_name" else "name") as? String
         ?: return null
-    val version = releaseTagPattern.matchEntire(tag)?.groupValues?.get(1) ?: return null
+    val version = numericReleaseVersion(tag) ?: return null
     val notes = when (val value = release.opt("body")) {
         null, JSONObject.NULL -> ""
         is String -> value
@@ -65,6 +68,56 @@ internal class ManagerUpdateClient(
     },
     private val nanoTime: () -> Long = System::nanoTime
 ) {
+    private val redirects = GitHubReleaseRedirects(openConnection)
+
+    suspend fun fetchLatest(
+        latestUrl: String,
+        apiUrl: String,
+        installedVersion: String,
+        previous: ManagerUpdateResult.Release?,
+        deferredApiFailure: ManagerUpdateResult? = null
+    ): ManagerUpdateResult {
+        val agent = "POGO-Manager/$installedVersion"
+        val tag = redirects.latestTag(latestUrl, agent)
+        currentCoroutineContext().ensureActive()
+        if (tag == null) return deferredApiFailure ?: fetch(apiUrl, agent)
+
+        // The redirect confirms the version even if the optional release notes are unavailable.
+        val version = requireNotNull(numericReleaseVersion(tag))
+        val notes = when {
+            previous?.tag == tag && previous.notes.isNotBlank() -> previous.notes
+            compareVersions(installedVersion, version) < 0 ->
+                readReleaseNotes(latestUrl.removeSuffix("/latest"), tag, agent)
+            else -> ""
+        }
+        return ManagerUpdateResult.Release(version, tag, notes)
+    }
+
+    private fun readReleaseNotes(releasesUrl: String, tag: String, agent: String): String {
+        var connection: HttpURLConnection? = null
+        try {
+            connection = openConnection(URL("$releasesUrl.atom"))
+            connection.instanceFollowRedirects = false
+            connection.connectTimeout = 3_000
+            connection.readTimeout = 3_000
+            connection.setRequestProperty("User-Agent", agent)
+            connection.setRequestProperty("Accept", "application/atom+xml")
+            if (connection.responseCode != HttpURLConnection.HTTP_OK) return ""
+            val feed = readBounded(connection.inputStream, MAX_RELEASE_BYTES) ?: return ""
+            val html = managerReleaseNotesHtml(feed, "$releasesUrl/tag/$tag") ?: return ""
+            return HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_COMPACT).toString().trim()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: IOException) {
+            return ""
+        } catch (_: RuntimeException) {
+            // Malformed HTML must not suppress the update dialog.
+            return ""
+        } finally {
+            connection?.disconnect()
+        }
+    }
+
     fun fetch(
         endpoint: String,
         userAgent: String,

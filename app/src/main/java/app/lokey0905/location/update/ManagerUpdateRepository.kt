@@ -3,14 +3,21 @@ package app.lokey0905.location.update
 import android.content.Context
 import android.util.Log
 import app.lokey0905.location.BuildConfig
+import app.lokey0905.location.R
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONException
 import org.json.JSONObject
 
-internal data class ManagerUpdateCheck(val result: ManagerUpdateResult, val cached: Boolean = false)
+internal data class ManagerUpdateCheck(
+    val result: ManagerUpdateResult,
+    val cached: Boolean = false,
+    val lastKnownVersion: String? = null
+)
 
 internal sealed interface ManagerUpdateCacheDecision {
     data object Fetch : ManagerUpdateCacheDecision
@@ -23,16 +30,23 @@ internal fun managerUpdateCacheDecision(
     nextCheckAtMillis: Long,
     releaseJson: String?,
     nowMillis: Long,
-    failureJson: String? = null
+    failureJson: String? = null,
+    pending: Boolean = false
 ): ManagerUpdateCacheDecision {
     if (nowMillis < checkedAtMillis || nowMillis >= nextCheckAtMillis) {
         return ManagerUpdateCacheDecision.Fetch
     }
-    if (releaseJson == null) {
-        if (failureJson == null) return ManagerUpdateCacheDecision.Wait
-        return parseManagerUpdateFailure(failureJson)?.let { ManagerUpdateCacheDecision.Reuse(it) }
-            ?: ManagerUpdateCacheDecision.Fetch
+    if (pending) return ManagerUpdateCacheDecision.Wait
+    // A previous successful release can coexist with a failed refresh. Never report it as current.
+    if (failureJson != null) {
+        val failure = parseManagerUpdateFailure(failureJson) ?: return ManagerUpdateCacheDecision.Fetch
+        // API cooldowns do not apply to github.com. Retry the website at most once a minute.
+        if (nowMillis >= nextManagerUpdateCheckAt(ManagerUpdateResult.InvalidResponse, checkedAtMillis)) {
+            return ManagerUpdateCacheDecision.Fetch
+        }
+        return ManagerUpdateCacheDecision.Reuse(failure)
     }
+    if (releaseJson == null) return ManagerUpdateCacheDecision.Wait
     // An unreadable cache must not masquerade as an up-to-date result.
     return parseManagerRelease(releaseJson)?.let { ManagerUpdateCacheDecision.Reuse(it) }
         ?: ManagerUpdateCacheDecision.Fetch
@@ -81,7 +95,7 @@ internal object ManagerUpdateRepository {
     private val mutex = Mutex()
     private val client = ManagerUpdateClient()
 
-    suspend fun check(context: Context, endpoint: String): ManagerUpdateCheck? =
+    suspend fun check(context: Context, online: Boolean): ManagerUpdateCheck? =
         withContext(Dispatchers.IO) {
             // A recreated activity waits for the existing request, then reads its cached result.
             mutex.withLock {
@@ -89,33 +103,48 @@ internal object ManagerUpdateRepository {
                 val now = System.currentTimeMillis()
                 val checkedAt = preferences.getLong("checked_at", 0)
                 val nextCheckAt = preferences.getLong("next_check_at", 0)
+                val releaseJson = preferences.getString("release", null)
+                val failureJson = preferences.getString("failure", null)
+                val previous = releaseJson?.let(::parseManagerRelease)
+                if (!online) {
+                    return@withContext ManagerUpdateCheck(
+                        ManagerUpdateResult.NetworkError(UpdateNetworkFailure.OFFLINE),
+                        lastKnownVersion = previous?.version
+                    )
+                }
                 when (val decision = managerUpdateCacheDecision(
-                    checkedAt, nextCheckAt, preferences.getString("release", null), now,
-                    preferences.getString("failure", null)
+                    checkedAt, nextCheckAt, releaseJson, now, failureJson,
+                    pending = preferences.getBoolean("pending", false)
                 )) {
                     ManagerUpdateCacheDecision.Wait -> {
                         Log.d("ManagerUpdate", "Check deferred until $nextCheckAt")
                         return@withContext null
                     }
                     is ManagerUpdateCacheDecision.Reuse ->
-                        return@withContext ManagerUpdateCheck(decision.result, cached = true)
+                        return@withContext ManagerUpdateCheck(decision.result, cached = true, lastKnownVersion = previous?.version)
                     ManagerUpdateCacheDecision.Fetch -> Unit
                 }
 
-                // Persist a short attempt gate before I/O, including if the process is interrupted.
+                val deferredApiFailure = failureJson?.let(::parseManagerUpdateFailure)
+                    ?.takeIf { now in checkedAt until nextCheckAt }
+                // Preserve the last good release even if a refresh is interrupted.
                 preferences.edit()
                     .putLong("checked_at", now)
                     .putLong("next_check_at", nextManagerUpdateCheckAt(ManagerUpdateResult.InvalidResponse, now))
-                    .remove("release")
-                    .remove("failure")
+                    .putBoolean("pending", true)
                     .apply()
-                val fetched = client.fetch(endpoint, "POGO-Manager/${BuildConfig.VERSION_NAME}")
+                val fetched = client.fetchLatest(
+                    context.getString(R.string.github_releases), context.getString(R.string.githubApi),
+                    BuildConfig.VERSION_NAME, previous, deferredApiFailure
+                )
+                currentCoroutineContext().ensureActive()
                 val finishedAt = System.currentTimeMillis()
                 val retryAt = nextManagerUpdateCheckAt(fetched, finishedAt)
                 val result = if (fetched is ManagerUpdateResult.RateLimited) {
                     fetched.copy(retryAtMillis = retryAt)
                 } else fetched
                 preferences.edit().apply {
+                    remove("pending")
                     putLong("checked_at", finishedAt)
                     putLong("next_check_at", retryAt)
                     putString("failure", managerUpdateFailureJson(result))
@@ -136,7 +165,7 @@ internal object ManagerUpdateRepository {
                     ManagerUpdateResult.InvalidResponse -> "invalid_response"
                 }
                 Log.i("ManagerUpdate", "$status; nextCheckAt=$retryAt")
-                ManagerUpdateCheck(result)
+                ManagerUpdateCheck(result, lastKnownVersion = previous?.version)
             }
         }
 }

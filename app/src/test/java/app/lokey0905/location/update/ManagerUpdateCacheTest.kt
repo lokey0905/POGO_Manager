@@ -26,6 +26,20 @@ class ManagerUpdateCacheTest {
     }
 
     @Test
+    fun retainedSuccessDoesNotMaskPendingOrFailedRefresh() {
+        val failure = ManagerUpdateResult.RateLimited(403, 600_000L)
+        val stored = managerUpdateFailureJson(failure)
+        assertEquals(ManagerUpdateCacheDecision.Wait,
+            managerUpdateCacheDecision(100, 60_100, releaseJson, 150, pending = true))
+        assertEquals(ManagerUpdateCacheDecision.Reuse(failure),
+            managerUpdateCacheDecision(100, 600_000, releaseJson, 60_099, stored))
+        assertEquals(ManagerUpdateCacheDecision.Fetch,
+            managerUpdateCacheDecision(100, 600_000, releaseJson, 60_100, stored))
+        assertEquals(ManagerUpdateCacheDecision.Fetch,
+            managerUpdateCacheDecision(100, 60_100, releaseJson, 60_100, pending = true))
+    }
+
+    @Test
     fun restoredFailureDeadlineStillSuppressesRequests() {
         // The same persisted fields apply to a newly created activity or process.
         repeat(3) {

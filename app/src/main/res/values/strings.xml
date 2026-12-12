@@ -237,4 +237,5 @@
     <string name="manager_update_tls_error">無法建立與 GitHub 的安全連線，請確認裝置時間與網路環境。</string>
     <string name="manager_update_connection_error">無法連線至 GitHub，尚未確認管理器是否有更新。</string>
     <string name="manager_update_release_page">查看發布頁</string>
+    <string name="manager_update_last_known">%1$s\n上次查到的版本：%2$s（非本次結果）</string>
 </resources>

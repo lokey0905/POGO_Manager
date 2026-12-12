@@ -1,6 +1,7 @@
 package app.lokey0905.location.update
 
 import app.lokey0905.location.version.compareVersions
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -23,6 +24,63 @@ import java.util.concurrent.CancellationException
 import javax.net.ssl.SSLHandshakeException
 
 class ManagerUpdateClientTest {
+    private val releases = "https://github.com/lokey0905/POGO_Manager/releases"
+
+    @Test
+    fun successfulRedirectDoesNotConsumeApiQuotaOrFetchUnneededNotes() = runBlocking {
+        val requested = mutableListOf<String>()
+        val client = ManagerUpdateClient(openConnection = { url ->
+            requested += url.toString()
+            FakeConnection(302, mapOf("Location" to "$releases/tag/2.30"))
+        })
+        assertEquals(ManagerUpdateResult.Release("2.30", "2.30", ""),
+            client.fetchLatest("$releases/latest", ENDPOINT, "2.31", null))
+        val saved = ManagerUpdateResult.Release("2.30", "2.30", "Saved notes")
+        assertEquals(saved, client.fetchLatest("$releases/latest", ENDPOINT, "2.29", saved))
+        assertEquals(listOf("$releases/latest", "$releases/latest"), requested)
+    }
+
+    @Test
+    fun wrongProjectRedirectUsesApiUnlessStillThrottled() = runBlocking {
+        val requested = mutableListOf<String>()
+        val client = ManagerUpdateClient(openConnection = { url ->
+            requested += url.toString()
+            if (url.toString() == ENDPOINT) FakeConnection(200)
+            else FakeConnection(302, mapOf("Location" to "https://github.com/other/app/releases/tag/99"))
+        })
+        assertEquals(ManagerUpdateResult.Release("2.30", "v2.30", ""),
+            client.fetchLatest("$releases/latest", ENDPOINT, "2.31", null))
+        val limited = ManagerUpdateResult.RateLimited(403, NOW)
+        assertEquals(limited, client.fetchLatest("$releases/latest", ENDPOINT, "2.31", null, limited))
+        assertEquals(listOf("$releases/latest", ENDPOINT, "$releases/latest"), requested)
+    }
+
+    @Test
+    fun newReleaseSurvivesUnavailableNotesAndApiCooldown() = runBlocking {
+        val requested = mutableListOf<String>()
+        val client = ManagerUpdateClient(openConnection = { url ->
+            requested += url.toString()
+            if (url.toString() == "$releases.atom") throw SocketTimeoutException()
+            FakeConnection(302, mapOf("Location" to "$releases/tag/v2.10"))
+        })
+        val previous = ManagerUpdateResult.Release("2.9", "v2.9", "Do not reuse old notes")
+        assertEquals(ManagerUpdateResult.Release("2.10", "v2.10", ""),
+            client.fetchLatest("$releases/latest", ENDPOINT, "2.9", previous, ManagerUpdateResult.RateLimited(403, NOW)))
+        assertEquals(listOf("$releases/latest", "$releases.atom"), requested)
+    }
+
+    @Test
+    fun atomNotesMustMatchTheExactPublishedTag() {
+        val feed = """<feed xmlns="http://www.w3.org/2005/Atom">
+            <entry><link href="$releases/tag/v2.32-beta"/><content type="html">Preview</content></entry>
+            <entry><link href="$releases/tag/v2.31"/><content type="html">&lt;p&gt;更新&lt;/p&gt;</content></entry>
+        </feed>"""
+        assertEquals("<p>更新</p>", managerReleaseNotesHtml(feed, "$releases/tag/v2.31"))
+        assertNull(managerReleaseNotesHtml(feed, "$releases/tag/2.31"))
+        assertNull(managerReleaseNotesHtml("<!DOCTYPE feed>$feed", "$releases/tag/v2.31"))
+        assertNull(managerReleaseNotesHtml(feed.replace("html", "text"), "$releases/tag/v2.31"))
+    }
+
     @Test
     fun parsesActualTagInsteadOfReleaseTitle() {
         assertEquals(

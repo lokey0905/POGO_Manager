@@ -403,12 +403,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun checkUpdate() {
         if (managerUpdateJob?.isActive == true) return
-        if (!isNetworkAvailable()) {
-            showManagerUpdateError(getString(R.string.manager_update_offline))
-            return
-        }
         managerUpdateJob = lifecycleScope.launch {
-            val check = ManagerUpdateRepository.check(applicationContext, getString(R.string.githubApi))
+            val check = ManagerUpdateRepository.check(applicationContext, isNetworkAvailable())
                 ?: return@launch
             // Do not display a result over another app or on an activity being destroyed.
             if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@launch
@@ -418,30 +414,32 @@ class MainActivity : AppCompatActivity() {
             } else {
                 lastManagerUpdateFailure = null
             }
-            when (val result = check.result) {
-                is ManagerUpdateResult.Release -> showManagerRelease(check, result)
-                is ManagerUpdateResult.RateLimited -> showManagerUpdateError(
-                    getString(
-                        R.string.manager_update_rate_limited,
-                        DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.MEDIUM)
-                            .format(Date(result.retryAtMillis))
-                    )
+            val error = when (val result = check.result) {
+                is ManagerUpdateResult.Release -> {
+                    showManagerRelease(check, result)
+                    return@launch
+                }
+                is ManagerUpdateResult.RateLimited -> getString(
+                    R.string.manager_update_rate_limited,
+                    DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.MEDIUM)
+                        .format(Date(result.retryAtMillis))
                 )
-                is ManagerUpdateResult.HttpError -> showManagerUpdateError(
-                    getString(R.string.manager_update_http_error, result.statusCode)
-                )
-                ManagerUpdateResult.InvalidResponse -> showManagerUpdateError(
-                    getString(R.string.manager_update_invalid_response)
-                )
-                is ManagerUpdateResult.NetworkError -> showManagerUpdateError(getString(
+                is ManagerUpdateResult.HttpError -> getString(R.string.manager_update_http_error, result.statusCode)
+                ManagerUpdateResult.InvalidResponse -> getString(R.string.manager_update_invalid_response)
+                is ManagerUpdateResult.NetworkError -> getString(
                     when (result.reason) {
+                        UpdateNetworkFailure.OFFLINE -> R.string.manager_update_offline
                         UpdateNetworkFailure.DNS -> R.string.manager_update_dns_error
                         UpdateNetworkFailure.TIMEOUT -> R.string.manager_update_timeout
                         UpdateNetworkFailure.TLS -> R.string.manager_update_tls_error
                         UpdateNetworkFailure.CONNECTION -> R.string.manager_update_connection_error
                     }
-                ))
+                )
             }
+            val message = check.lastKnownVersion?.let {
+                getString(R.string.manager_update_last_known, error, it)
+            } ?: error
+            showManagerUpdateError(message)
         }
     }
 
@@ -449,7 +447,7 @@ class MainActivity : AppCompatActivity() {
         Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG)
             .setTextMaxLines(5)
             .setAction(R.string.manager_update_release_page) {
-                gotoBrowser("${getString(R.string.github)}/releases/latest")
+                gotoBrowser(getString(R.string.github_releases))
             }
             .show()
     }
@@ -464,11 +462,20 @@ class MainActivity : AppCompatActivity() {
             }
             return
         }
+        val message = buildString {
+            append(getString(R.string.dialogUpdateAvailableManagerMessage))
+            if (release.notes.isNotBlank()) {
+                append("\n\n").append(getString(R.string.updateContent)).append('\n').append(release.notes)
+            }
+        }
         MaterialAlertDialogBuilder(this)
             .setTitle(getString(R.string.dialogUpdateDetectedVersion, BuildConfig.VERSION_NAME, release.version))
-            .setMessage("${getString(R.string.dialogUpdateAvailableManagerMessage)}\n\n${getString(R.string.updateContent)}\n${release.notes}")
+            .setMessage(message)
+            .setNeutralButton(R.string.manager_update_release_page) { _, _ ->
+                gotoBrowser("${getString(R.string.github)}/releases/tag/${release.tag}")
+            }
             .setPositiveButton(R.string.ok) { _, _ ->
-                downloadAPPSetup("https://github.com/lokey0905/POGO_Manager/releases/download/${release.tag}/app-debug.apk")
+                downloadAPPSetup("${getString(R.string.github)}/releases/download/${release.tag}/app-debug.apk")
             }
             .setNegativeButton(R.string.cancel) { _, _ ->
                 Toast.makeText(this, getString(R.string.cancelOperation), Toast.LENGTH_SHORT).show()
