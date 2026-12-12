@@ -23,7 +23,7 @@ class UiCopyResourcesTest {
     @Test
     fun homeSubtitleDoesNotRepeatTheAppNameInEitherOrientation() {
         val main = strings("strings.xml")
-        assertEquals("老K刷機工場", main.getValue("home_subtitle"))
+        assertEquals("Made by 老K刷機工場", main.getValue("home_subtitle"))
         assertEquals("PoGo管理器【老K刷機工場】", main.getValue("app_name"))
         assertEquals("PoGo管理器", main.getValue("app_name_short"))
         listOf("layout", "layout-land").forEach { directory ->
