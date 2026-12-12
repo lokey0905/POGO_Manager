@@ -432,7 +432,7 @@ class AppsPoke : Fragment() {
                 if (isHidden || !isResumed) return@setFragmentResultListener
                 Toast.makeText(
                     context,
-                    if (pgToolsTestVersion) "已切換至 PGTools 測試版" else "已切換至 PGTools 正式版",
+                    if (pgToolsTestVersion) R.string.pgtools_switched_test else R.string.pgtools_switched_release,
                     Toast.LENGTH_SHORT
                 ).show()
                 refreshLocalAppState?.invoke()

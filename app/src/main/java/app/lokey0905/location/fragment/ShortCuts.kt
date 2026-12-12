@@ -696,11 +696,11 @@ class ShortCuts: Fragment() {
             appWidgetManager.requestPinAppWidget(myProvider, null, successCallback)
 
             if (Build.MANUFACTURER == "Xiaomi") {
-                Toast.makeText(context, "捷徑已建立", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, R.string.shortcut_created, Toast.LENGTH_SHORT).show()
             }
         } else Toast.makeText(
             context,
-            "不支援釘選快捷方式!",
+            getString(R.string.shortcut_pin_unsupported),
             Toast.LENGTH_SHORT
         ).show()
     }
@@ -732,11 +732,11 @@ class ShortCuts: Fragment() {
                 shortcutManager.requestPinShortcut(shortcut, null)
 
                 if (Build.MANUFACTURER == "Xiaomi") {
-                    Toast.makeText(context, "捷徑已建立", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, R.string.shortcut_created, Toast.LENGTH_SHORT).show()
                 }
             } else Toast.makeText(
                 context,
-                "不支援釘選快捷方式!",
+                getString(R.string.shortcut_pin_unsupported),
                 Toast.LENGTH_SHORT
             ).show()
         }

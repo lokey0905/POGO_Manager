@@ -172,7 +172,7 @@ class Preferences : PreferenceFragmentCompat() {
                 )
                 Snackbar.make(
                     requireView(),
-                    "請重新開啟APP以套用設定",
+                    getString(R.string.restart_to_apply),
                     Snackbar.LENGTH_SHORT
                 ).show()
                 return true
@@ -180,21 +180,21 @@ class Preferences : PreferenceFragmentCompat() {
 
             "disable_auto_update_pok" -> {
                 MaterialAlertDialogBuilder(requireContext())
-                    .setTitle("取消自動更新")
-                    .setMessage("點擊右上角三個點取消勾選自動更新")
+                    .setTitle(R.string.dialogDisableAutoUpdateTitle)
+                    .setMessage(R.string.dialogDisableAutoUpdateMessage)
                     .apply {
-                        setNeutralButton(resources.getString(R.string.ok)) { _, _ ->
+                        setPositiveButton(R.string.goToPlayStore) { _, _ ->
                             gotoBrowser(
                                 resources.getString(R.string.url_googlePlay) +
                                         resources.getString(R.string.packageName_pok)
                             )
                             Toast.makeText(
                                 context,
-                                "點擊右上角三個點取消勾選自動更新",
+                                R.string.dialogDisableAutoUpdateMessage,
                                 Toast.LENGTH_LONG
                             ).show()
                         }
-                        setPositiveButton(resources.getString(R.string.cancel)) { _, _ ->
+                        setNegativeButton(R.string.cancel) { _, _ ->
                             Toast.makeText(
                                 context,
                                 getString(R.string.cancelOperation),
@@ -238,21 +238,21 @@ class Preferences : PreferenceFragmentCompat() {
 
             "disable_auto_update_mhn" -> {
                 MaterialAlertDialogBuilder(requireContext())
-                    .setTitle("取消自動更新")
-                    .setMessage("點擊右上角三個點取消勾選自動更新")
+                    .setTitle(R.string.dialogDisableAutoUpdateTitle)
+                    .setMessage(R.string.dialogDisableAutoUpdateMessage)
                     .apply {
-                        setNeutralButton(resources.getString(R.string.ok)) { _, _ ->
+                        setPositiveButton(R.string.goToPlayStore) { _, _ ->
                             gotoBrowser(
                                 resources.getString(R.string.url_googlePlay) +
                                         resources.getString(R.string.packageName_MHNow)
                             )
                             Toast.makeText(
                                 context,
-                                "點擊右上角三個點取消勾選自動更新",
+                                R.string.dialogDisableAutoUpdateMessage,
                                 Toast.LENGTH_LONG
                             ).show()
                         }
-                        setPositiveButton(resources.getString(R.string.cancel)) { _, _ ->
+                        setNegativeButton(R.string.cancel) { _, _ ->
                             Toast.makeText(
                                 context,
                                 getString(R.string.cancelOperation),

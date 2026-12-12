@@ -18,9 +18,9 @@
     <string name="catalog_section_steps">步數增加工具</string>
     <string name="catalog_section_health">健康資料</string>
     <string name="catalog_section_installation">安裝工具</string>
-    <string name="catalog_source_failed">版本查詢失敗，可下拉重試或開啟下載頁面。</string>
-    <string name="catalog_source_loading">版本查詢中</string>
-    <string name="catalog_source_stale">%1$s（上次成功結果，本次查詢失敗）</string>
+    <string name="catalog_source_failed">查詢失敗</string>
+    <string name="catalog_source_loading">查詢中</string>
+    <string name="catalog_source_stale">%1$s（查詢失敗，顯示上次結果）</string>
     <string name="catalog_unavailable">此裝置無法開啟</string>
     <string name="catalog_open_settings">開啟設定</string>
     <string name="catalog_open_apk_settings">開啟 APK 版設定</string>

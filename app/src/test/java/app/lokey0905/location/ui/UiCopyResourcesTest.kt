@@ -65,7 +65,7 @@ class UiCopyResourcesTest {
         }
         assertTrue(main.getValue("preferences_mhntools_testversion_Summary").contains("不穩定"))
         assertEquals("從 Play 商店下載", main.getValue("downloadOnGooglePlay"))
-        assertEquals("Pokémon 最低版本：", main.getValue("appsPokePage_supportVersion_pokemon_min"))
+        assertEquals("Pokémon GO 最低版本：", main.getValue("appsPokePage_supportVersion_pokemon_min"))
     }
 
     @Test

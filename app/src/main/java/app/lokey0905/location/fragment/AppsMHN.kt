@@ -534,7 +534,7 @@ class AppsMHN : Fragment() {
                 when {
                     needDowngrade -> {
                         mhnInstallVersion.text =
-                            "${mhnInstallVersion.text} ${resources.getString(R.string.versionTooHigh)}"
+                            "${mhnInstallVersion.text}${resources.getString(R.string.versionTooHigh)}"
                         if (mhnDownloadButton.isEnabled)
                             mhnDownloadButton.isEnabled = false
                     }

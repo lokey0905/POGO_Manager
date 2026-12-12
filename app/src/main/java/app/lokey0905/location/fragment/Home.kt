@@ -103,22 +103,22 @@ class Home : Fragment() {
             view.findViewById<TextView>(R.id.android_devices)?.text =
                 getDeviceName()
             view.findViewById<TextView>(R.id.android_version)?.text =
-                "${Build.VERSION.RELEASE}(${Build.VERSION.SDK_INT}) ${isTestKeyRom()}"
+                getString(R.string.home_android_version, Build.VERSION.RELEASE, Build.VERSION.SDK_INT, isTestKeyRom())
 
             if (Build.SUPPORTED_ABIS[0] == "arm64-v8a") {
-                androidAbi?.text = "${Build.SUPPORTED_ABIS[0]} (64位元)"
-                androidRamSize?.text = "$totalMemory GB(${boolToSupport(totalMemory >= 5)}雙開)"
+                androidAbi?.text = getString(R.string.home_abi_bits, Build.SUPPORTED_ABIS[0], getString(R.string.apps_ARMV8a))
+                androidRamSize?.text = getString(R.string.home_ram_dual_app, totalMemory, boolToSupport(totalMemory >= 5))
                 androidPGToolsSupper?.setStatusText(
                     getString(R.string.androidARM64SupperTrue), StatusTone.POSITIVE
                 )
 
             } else {
                 if (Build.SUPPORTED_ABIS[0] == "armeabi-v7a") {
-                    androidAbi?.text = "${Build.SUPPORTED_ABIS[0]} (32位元)"
+                    androidAbi?.text = getString(R.string.home_abi_bits, Build.SUPPORTED_ABIS[0], getString(R.string.apps_ARMV7a))
                 } else {
                     androidAbi?.text = Build.SUPPORTED_ABIS[0]
                 }
-                androidRamSize?.text = "$totalMemory GB"
+                androidRamSize?.text = getString(R.string.home_ram, totalMemory)
                 androidPGToolsSupper?.setStatusText(
                     getString(R.string.androidARM64SupperFalse), StatusTone.NEGATIVE
                 )
@@ -164,26 +164,20 @@ class Home : Fragment() {
                 if (!wifiFix) {
                     errorFlag = true
                     setButtonErrorColor()
-                    checkLocationButton.text =
-                        "${resources.getString(R.string.check_button)} " +
-                                "${resources.getString(R.string.locationError)}11" // 11 = 未開啟網路輔助
+                    checkLocationButton.text = checkButtonError(R.string.location_error_network_off)
                 }
 
                 if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) && newerCheckMockLocationApi) { // Android 12
                     if (location.isMock) {
                         errorFlag = true
                         setButtonErrorColor()
-                        checkLocationButton.text =
-                            "${resources.getString(R.string.check_button)} " +
-                                    "${resources.getString(R.string.locationError)}12(${Build.VERSION.SDK_INT})" // 12 = 模擬定位
+                        checkLocationButton.text = checkButtonError(R.string.location_error_mock)
                     }
                 } else {
                     if (location.isFromMockProvider) {
                         errorFlag = true
                         setButtonErrorColor()
-                        checkLocationButton.text =
-                            "${resources.getString(R.string.check_button)} " +
-                                    "${resources.getString(R.string.locationError)}12" // 12 = 模擬定位
+                        checkLocationButton.text = checkButtonError(R.string.location_error_mock)
                     }
                 }
 
@@ -218,11 +212,11 @@ class Home : Fragment() {
             }
 
             override fun onProviderEnabled(provider: String) { // 定位開啟
-                Toast.makeText(context, "已偵測到定位開啟", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, R.string.location_enabled, Toast.LENGTH_SHORT).show()
             }
 
             override fun onProviderDisabled(provider: String) { // 定位關閉
-                Toast.makeText(context, "請開啟gps或是網路", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, R.string.location_disabled, Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -268,7 +262,7 @@ class Home : Fragment() {
             } else if (!isLocationEnabled()) {
                 Snackbar.make(
                     view,
-                    "請開啟GPS或是網路",
+                    getString(R.string.location_disabled),
                     Snackbar.LENGTH_SHORT
                 ).setAction(getString(R.string.setting)) {
                     val intent = Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS)
@@ -535,12 +529,11 @@ class Home : Fragment() {
         dialog.show()
     }
 
-    private fun boolToSupport(boolean: Boolean): String {
-        return if (boolean)
-            "支援"
-        else
-            "不支援"
-    }
+    private fun boolToSupport(boolean: Boolean): String =
+        getString(if (boolean) R.string.supported else R.string.unsupported)
+
+    private fun checkButtonError(reason: Int): String =
+        getString(R.string.check_button_with_error, getString(R.string.check_button), getString(reason))
 
     private fun getDeviceName(): String {
         var manufacturer =
