@@ -10,11 +10,14 @@
     <string name="catalog_title_installer">APKMirror Installer</string>
     <string name="catalog_category_game">原版皮克敏客戶端</string>
     <string name="catalog_category_location">可修改手機定位</string>
-    <string name="catalog_category_fitness">步數增加工具</string>
+    <string name="catalog_category_defit">自動寫入步數到 Google Fit</string>
+    <string name="catalog_category_fitness_hooks">Pikmin 步數寫入與覆寫</string>
     <string name="catalog_category_google_fit">健身資料記錄與同步</string>
     <string name="catalog_category_integration">健康資料整合</string>
-    <string name="catalog_category_installer">安裝工具</string>
+    <string name="catalog_category_apkmirror_installer">安裝 APKM 分割檔</string>
+    <string name="catalog_section_steps">步數增加工具</string>
     <string name="catalog_section_health">健康資料</string>
+    <string name="catalog_section_installation">安裝工具</string>
     <string name="catalog_source_failed">版本查詢失敗，可下拉重試或開啟下載頁面。</string>
     <string name="catalog_source_loading">版本查詢中</string>
     <string name="catalog_source_stale">%1$s（上次成功結果，本次查詢失敗）</string>

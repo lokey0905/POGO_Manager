@@ -201,9 +201,7 @@
     <string name="appsPokePage_WeCatchAppName">WeCatch</string>
     <string name="appsPokePage_galaxyStoreTitle">寶可夢三星雙開版本必要軟體</string>
     <string name="appsPokePage_galaxyStoreAppName">三星應用商店</string>
-    <string name="appsPokePage_APKMirrorInstallerTitle">APKMirror apkm安裝器</string>
     <string name="appsPokePage_APKMirrorInstallerAppName">APKMirror Installer</string>
-    <string name="appsPokePage_defitTitle">自動增加走路步數APP</string>
     <string name="appsPokePage_defitAppName">DeFit</string>
 
     <string name="preferences_downloadSettings_Title">下載設定</string>

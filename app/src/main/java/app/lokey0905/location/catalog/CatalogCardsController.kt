@@ -337,18 +337,19 @@ class CatalogCardsController(
     }
 
     private fun sectionTitle(section: CatalogSection): Int = when (section) {
-        CatalogSection.STEPS -> R.string.catalog_category_fitness
+        CatalogSection.STEPS -> R.string.catalog_section_steps
         CatalogSection.HEALTH -> R.string.catalog_section_health
-        CatalogSection.INSTALLATION -> R.string.catalog_category_installer
+        CatalogSection.INSTALLATION -> R.string.catalog_section_installation
     }
 
     private fun category(app: CatalogApp): Int = when (app) {
         CatalogApp.PIKMIN -> R.string.catalog_category_game
         CatalogApp.JOYSTICK -> R.string.catalog_category_location
-        CatalogApp.DEFIT, CatalogApp.FITNESS -> R.string.catalog_category_fitness
+        CatalogApp.DEFIT -> R.string.catalog_category_defit
+        CatalogApp.FITNESS -> R.string.catalog_category_fitness_hooks
         CatalogApp.GOOGLE_FIT -> R.string.catalog_category_google_fit
         CatalogApp.HEALTH_CONNECT -> R.string.catalog_category_integration
-        CatalogApp.APKMIRROR_INSTALLER -> R.string.catalog_category_installer
+        CatalogApp.APKMIRROR_INSTALLER -> R.string.catalog_category_apkmirror_installer
     }
 
     private fun fallbackUrl(app: CatalogApp): Int = when (app) {

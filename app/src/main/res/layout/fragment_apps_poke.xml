@@ -812,7 +812,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="@string/appsPokePage_defitTitle" />
+                                    android:text="@string/catalog_category_defit" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -1584,7 +1584,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="@string/appsPokePage_APKMirrorInstallerTitle" />
+                                    android:text="@string/catalog_category_apkmirror_installer" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
