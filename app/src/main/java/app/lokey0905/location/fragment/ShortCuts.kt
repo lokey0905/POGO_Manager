@@ -34,6 +34,7 @@ import app.lokey0905.location.ui.text.setShortcutCardTitle
 import app.lokey0905.location.widget.LocationAccuracyActivity
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.material.card.MaterialCardView
+import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import androidx.core.net.toUri
@@ -60,6 +61,7 @@ class ShortCuts: Fragment() {
         val view: View = inflater.inflate(R.layout.fragment_shortcuts, container, false)
         (requireActivity() as app.lokey0905.location.MainActivity).bindSettingsToolbar(view)
         setupResponsiveGrids(view)
+        applyBuiltInCardTitles(view)
 
         fun setButton() {
             view.findViewById<MaterialCardView>(R.id.manual)?.setOnClickListener {
@@ -346,6 +348,31 @@ class ShortCuts: Fragment() {
     private var needsFilesRefresh = true
     private var filesRefreshJob: Job? = null
 
+    /** Built-in tiles use the same whole-word line breaking as downloaded tiles. */
+    private fun applyBuiltInCardTitles(view: View) {
+        val phrases = resources.getStringArray(R.array.shortcut_title_keep_together_phrases).toList()
+        listOf(R.id.gridLayout1, R.id.gridLayout2).forEach { gridId ->
+            val grid = view.findViewById<GridLayout>(gridId) ?: return@forEach
+            for (index in 0 until grid.childCount) {
+                val card = grid.getChildAt(index) as? ViewGroup ?: continue
+                card.firstTextView()?.let { it.setShortcutCardTitle(it.text.toString(), phrases) }
+            }
+        }
+    }
+
+    private fun ViewGroup.firstTextView(): android.widget.TextView? {
+        for (index in 0 until childCount) {
+            when (val child = getChildAt(index)) {
+                is android.widget.TextView -> return child
+                is ViewGroup -> child.firstTextView()?.let { return it }
+            }
+        }
+        return null
+    }
+
+    private fun themeResourceId(attr: Int): Int =
+        TypedValue().also { requireContext().theme.resolveAttribute(attr, it, true) }.resourceId
+
     private fun setupResponsiveGrids(view: View) {
         listOf(R.id.gridLayout1, R.id.gridLayout2, R.id.gridLayout3).forEach { gridId ->
             val grid = view.findViewById<GridLayout>(gridId)
@@ -424,7 +451,9 @@ class ShortCuts: Fragment() {
 
                 val textView = android.widget.TextView(requireContext()).apply {
                     gravity = Gravity.CENTER
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f) // 使用 sp 單位，支援螢幕縮放
+                    // Same Material type style and color as the built-in tiles in the layout.
+                    setTextAppearance(themeResourceId(com.google.android.material.R.attr.textAppearanceBodyMedium))
+                    setTextColor(MaterialColors.getColor(this, android.R.attr.textColorPrimary))
                     setShortcutCardTitle(item.title, keepTogetherPhrases)
                     layoutParams = FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,

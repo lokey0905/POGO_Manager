@@ -102,6 +102,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:gravity="center"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
                                 android:text="@string/shortcuts_coolDownCalculator" />
                         </LinearLayout>
 
@@ -139,6 +140,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:gravity="center"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
                                 android:text="@string/shortcuts_developerMode" />
                         </LinearLayout>
 
@@ -176,6 +178,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:gravity="center"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
                                 android:text="@string/shortcuts_locationSettings" />
                         </LinearLayout>
 
@@ -214,6 +217,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:gravity="center"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
                                 android:text="@string/locationAccuracyActivity1" />
                         </LinearLayout>
 
@@ -251,6 +255,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:gravity="center"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
                                 android:text="@string/shortcuts_accountSettings" />
                         </LinearLayout>
 
@@ -288,6 +293,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:gravity="center"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
                                 android:text="@string/nearbySharing" />
                         </LinearLayout>
 
@@ -325,6 +331,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:gravity="center"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
                                 android:text="@string/shortcuts_MiuiXSpace" />
                         </LinearLayout>
 
@@ -383,6 +390,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:gravity="center"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
                                 android:text="@string/manual"/>
                         </LinearLayout>
 
@@ -420,6 +428,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:gravity="center"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
                                 android:text="@string/shortcuts_pokeInfo" />
                         </LinearLayout>
 
@@ -457,6 +466,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:gravity="center"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
                                 android:text="@string/shortcuts_pokeListWeb" />
                         </LinearLayout>
 
@@ -494,6 +504,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:gravity="center"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
                                 android:text="@string/shortcuts_PGToolsRaids" />
                         </LinearLayout>
 
@@ -531,6 +542,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:gravity="center"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
                                 android:text="@string/shortcuts_gpx1"/>
                         </LinearLayout>
 
@@ -568,6 +580,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:gravity="center"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
                                 android:text="@string/shortcuts_PGToolsFile" />
                         </LinearLayout>
 
