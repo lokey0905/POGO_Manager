@@ -1,5 +1,6 @@
 package app.lokey0905.location.fragment
 
+import android.content.res.ColorStateList
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -298,7 +299,7 @@ class AppsMHN : Fragment() {
         val rows = view.findViewById<LinearLayout>(R.id.mhn_compatibility_status_rows)
         MhnToolsChannel.entries.forEachIndexed { index, channel ->
             val row = rows.getChildAt(index)
-            val icon = row.findViewById<TextView>(R.id.compatibility_status_icon)
+            val icon = row.findViewById<ImageView>(R.id.compatibility_status_icon)
             val statusText = row.findViewById<TextView>(R.id.compatibility_status_text)
             row.findViewById<TextView>(R.id.compatibility_tool_name).setText(
                 if (channel == MhnToolsChannel.TEST) R.string.compatibility_tool_mhntools_test
@@ -309,26 +310,26 @@ class AppsMHN : Fragment() {
                 val status = getCompatibilityStatus(mhnVersion, versions)
             ) {
                 CompatibilityStatus.Supported -> Triple(
-                    R.string.compatibility_icon_supported, getString(R.string.compatibility_supported),
+                    R.drawable.ic_check_circle_24, getString(R.string.compatibility_supported),
                     androidx.appcompat.R.attr.colorPrimary
                 )
                 CompatibilityStatus.Unsupported -> Triple(
-                    R.string.compatibility_icon_unsupported, getString(R.string.compatibility_unsupported),
+                    R.drawable.ic_cancel_24, getString(R.string.compatibility_unsupported),
                     androidx.appcompat.R.attr.colorError
                 )
                 is CompatibilityStatus.UnsupportedWithLatestSupportedVersion -> Triple(
-                    R.string.compatibility_icon_unsupported,
+                    R.drawable.ic_cancel_24,
                     getString(R.string.compatibility_latest_supported, status.version),
                     androidx.appcompat.R.attr.colorError
                 )
                 CompatibilityStatus.Unknown -> Triple(
-                    R.string.compatibility_icon_unknown, getString(R.string.compatibility_unknown),
+                    R.drawable.ic_help_24, getString(R.string.compatibility_unknown),
                     com.google.android.material.R.attr.colorTertiary
                 )
             }
             val color = MaterialColors.getColor(row, colorAttr)
-            icon.setText(iconRes)
-            icon.setTextColor(color)
+            icon.setImageResource(iconRes)
+            icon.imageTintList = ColorStateList.valueOf(color)
             statusText.text = label
             statusText.setTextColor(color)
             val versionsText = versions?.let {

@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Context.LOCATION_SERVICE
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.location.Address
 import android.location.Geocoder
@@ -36,6 +37,8 @@ import app.lokey0905.location.BuildConfig
 import app.lokey0905.location.R
 import app.lokey0905.location.ui.layout.responsiveGridColumnCount
 import app.lokey0905.location.ui.layout.homeCardMarginPx
+import app.lokey0905.location.ui.text.StatusTone
+import app.lokey0905.location.ui.text.setStatusText
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.MobileAds
@@ -105,7 +108,9 @@ class Home : Fragment() {
             if (Build.SUPPORTED_ABIS[0] == "arm64-v8a") {
                 androidAbi?.text = "${Build.SUPPORTED_ABIS[0]} (64位元)"
                 androidRamSize?.text = "$totalMemory GB(${boolToSupport(totalMemory >= 5)}雙開)"
-                androidPGToolsSupper?.text = resources.getString(R.string.androidARM64SupperTrue)
+                androidPGToolsSupper?.setStatusText(
+                    getString(R.string.androidARM64SupperTrue), StatusTone.POSITIVE
+                )
 
             } else {
                 if (Build.SUPPORTED_ABIS[0] == "armeabi-v7a") {
@@ -114,50 +119,40 @@ class Home : Fragment() {
                     androidAbi?.text = Build.SUPPORTED_ABIS[0]
                 }
                 androidRamSize?.text = "$totalMemory GB"
-                androidPGToolsSupper?.text = resources.getString(R.string.androidARM64SupperFalse)
+                androidPGToolsSupper?.setStatusText(
+                    getString(R.string.androidARM64SupperFalse), StatusTone.NEGATIVE
+                )
             }
+        }
+
+        // Filled-button color pairs from the theme, so error states follow dynamic and dark colors.
+        fun setCheckButtonError(error: Boolean) {
+            val container = if (error) androidx.appcompat.R.attr.colorError
+            else androidx.appcompat.R.attr.colorPrimary
+            val content = if (error) com.google.android.material.R.attr.colorOnError
+            else com.google.android.material.R.attr.colorOnPrimary
+            checkLocationButton.backgroundTintList =
+                ColorStateList.valueOf(MaterialColors.getColor(checkLocationButton, container))
+            checkLocationButton.setTextColor(MaterialColors.getColor(checkLocationButton, content))
         }
 
         fun magiskCheck() {
             if (bIsMagisk) {
-                checkLocationButton.setBackgroundColor(
-                    ContextCompat.getColor(
-                        this.requireContext(),
-                        com.google.android.material.R.color.design_default_color_error
-                    )
+                setCheckButtonError(true)
+                checkRootText.setStatusText(
+                    getString(R.string.checkInfo_rootDetected), StatusTone.WARNING, tintText = true
                 )
-                checkRootText.setTextColor(
-                    ContextCompat.getColor(
-                        this.requireContext(),
-                        com.google.android.material.R.color.design_default_color_error
-                    )
-                )
-                checkRootText?.text = resources.getString(R.string.checkInfo_rootDetected)
             } else {
-                checkRootText.setTextColor(
-                    ContextCompat.getColor(
-                        this.requireContext(),
-                        R.color.green
-                    )
+                checkRootText.setStatusText(
+                    getString(R.string.checkInfo_rootNotDetected), StatusTone.POSITIVE, tintText = true
                 )
-                checkRootText.text = resources.getString(R.string.checkInfo_rootNotDetected)
             }
         }
 
         val locationListener: LocationListener = object : LocationListener {
-            fun setButtonErrorColor() {
-                checkLocationButton
-                    .setBackgroundColor(
-                        MaterialColors.getColor(view, androidx.appcompat.R.attr.colorError)
-                    )
-            }
+            fun setButtonErrorColor() = setCheckButtonError(true)
 
-            fun setButtonNormal() {
-                checkLocationButton
-                    .setBackgroundColor(
-                        MaterialColors.getColor(view, androidx.appcompat.R.attr.colorPrimary)
-                    )
-            }
+            fun setButtonNormal() = setCheckButtonError(false)
 
             @SuppressLint("SetTextI18n")
             override fun onLocationChanged(location: Location) {

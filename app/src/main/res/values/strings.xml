@@ -79,8 +79,8 @@
     <string name="external_test_dialog_title">即將離開 APP</string>
     <string name="external_test_dialog_message">即將開啟外部測試工具。測試結果僅供開發人員偵錯參考，不代表APP會使用相同檢測方式。</string>
     <string name="external_test_dialog_continue">繼續前往</string>
-    <string name="checkInfo_rootDetected">⚠️已發現root路徑</string>
-    <string name="checkInfo_rootNotDetected">✅未發現root</string>
+    <string name="checkInfo_rootDetected">已發現 root 路徑</string>
+    <string name="checkInfo_rootNotDetected">未發現 root</string>
 
     <string name="shortcutsTitle">長按可新增捷徑</string>
     <string name="shortcutsTitle_docAndTool">工具與捷徑</string>
@@ -141,8 +141,8 @@
     <string name="androidAbi">系統架構:</string>
     <string name="androidRamSize">記憶體大小:</string>
     <string name="androidARM64Supper">軟體支援:</string>
-    <string name="androidARM64SupperTrue">✅完整支援Pokemod&amp;PGTools\n✅完整支援魔物獵人</string>
-    <string name="androidARM64SupperFalse">❌不支援Pokemod&amp;PGTools\n❌不支援魔物獵人</string>
+    <string name="androidARM64SupperTrue">完整支援 Pokemod &amp; PGTools\n完整支援魔物獵人</string>
+    <string name="androidARM64SupperFalse">不支援 Pokemod &amp; PGTools\n不支援魔物獵人</string>
 
     <string name="appsMHNPage_supportVersion_MHNTools">MHNTools支援版本: </string>
     <string name="appsMHNPage_MHNTitle">原版魔物獵人客戶端</string>
@@ -175,9 +175,6 @@
     <string name="compatibility_unsupported">不支援</string>
     <string name="compatibility_latest_supported">最高支援 %1$s</string>
     <string name="compatibility_unknown">尚未確認</string>
-    <string name="compatibility_icon_supported">✓</string>
-    <string name="compatibility_icon_unsupported">✕</string>
-    <string name="compatibility_icon_unknown">△</string>
     <string name="compatibility_tool_pgsharp_root">PGSharp Root</string>
     <string name="compatibility_tool_pgtools">PGTools</string>
     <string name="compatibility_tool_pgtools_test">PGTools 測試版</string>

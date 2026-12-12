@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
@@ -7,15 +8,14 @@
     android:orientation="horizontal"
     android:paddingVertical="4dp">
 
-    <TextView
+    <ImageView
         android:id="@+id/compatibility_status_icon"
-        android:layout_width="wrap_content"
-        android:minWidth="24dp"
-        android:layout_height="wrap_content"
-        android:gravity="center"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginHorizontal="2dp"
         android:importantForAccessibility="no"
-        android:text="@string/compatibility_icon_unknown"
-        android:textAppearance="?attr/textAppearanceTitleMedium" />
+        app:srcCompat="@drawable/ic_help_24"
+        app:tint="?attr/colorTertiary" />
 
     <TextView
         android:id="@+id/compatibility_tool_name"

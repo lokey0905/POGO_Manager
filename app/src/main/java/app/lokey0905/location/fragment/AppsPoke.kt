@@ -1,5 +1,6 @@
 package app.lokey0905.location.fragment
 
+import android.content.res.ColorStateList
 import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.content.Intent
@@ -688,7 +689,7 @@ class AppsPoke : Fragment() {
 
         sources.forEachIndexed { index, source ->
             val row = rows.getChildAt(index)
-            val icon = row.findViewById<TextView>(R.id.compatibility_status_icon)
+            val icon = row.findViewById<ImageView>(R.id.compatibility_status_icon)
             val toolName = row.findViewById<TextView>(R.id.compatibility_tool_name)
             val statusText = row.findViewById<TextView>(R.id.compatibility_status_text)
             val status = if (source.appName == "pokemod") {
@@ -701,19 +702,19 @@ class AppsPoke : Fragment() {
             toolName.setText(source.displayNameResId)
             val (iconResId, statusLabel, colorAttribute) = when (status) {
                 CompatibilityStatus.Supported -> Triple(
-                    R.string.compatibility_icon_supported,
+                    R.drawable.ic_check_circle_24,
                     getString(R.string.compatibility_supported),
                     androidx.appcompat.R.attr.colorPrimary
                 )
 
                 CompatibilityStatus.Unsupported -> Triple(
-                    R.string.compatibility_icon_unsupported,
+                    R.drawable.ic_cancel_24,
                     getString(R.string.compatibility_unsupported),
                     androidx.appcompat.R.attr.colorError
                 )
 
                 is CompatibilityStatus.UnsupportedWithLatestSupportedVersion -> Triple(
-                    R.string.compatibility_icon_unsupported,
+                    R.drawable.ic_cancel_24,
                     getString(
                         R.string.compatibility_latest_supported,
                         status.version
@@ -722,15 +723,15 @@ class AppsPoke : Fragment() {
                 )
 
                 CompatibilityStatus.Unknown -> Triple(
-                    R.string.compatibility_icon_unknown,
+                    R.drawable.ic_help_24,
                     getString(R.string.compatibility_unknown),
                     com.google.android.material.R.attr.colorTertiary
                 )
             }
             val statusColor = MaterialColors.getColor(row, colorAttribute)
 
-            icon.setText(iconResId)
-            icon.setTextColor(statusColor)
+            icon.setImageResource(iconResId)
+            icon.imageTintList = ColorStateList.valueOf(statusColor)
             statusText.text = statusLabel
             statusText.setTextColor(statusColor)
         }
