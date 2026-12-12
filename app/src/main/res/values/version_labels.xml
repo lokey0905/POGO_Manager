@@ -9,7 +9,6 @@
     <string name="version_label_latest_pending">APP 最新版本：查詢中</string>
     <string name="version_label_latest_unknown">APP 最新版本：尚未確認</string>
     <string name="version_label_target_pending">目標下載版本：查詢中</string>
-    <string name="version_description_gps64">版本說明：已修改無廣告版本（64 位元）</string>
     <string name="version_value_loading">查詢中</string>
     <string name="version_value_unknown">尚未確認</string>
     <string name="version_value_failed">查詢失敗</string>

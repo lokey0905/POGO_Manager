@@ -21,8 +21,6 @@
     <string name="catalog_source_failed">查詢失敗</string>
     <string name="catalog_source_loading">查詢中</string>
     <string name="catalog_source_stale">%1$s（查詢失敗，顯示上次結果）</string>
-    <string name="catalog_unavailable">此裝置無法開啟</string>
-    <string name="catalog_open_settings">開啟設定</string>
     <string name="catalog_open_apk_settings">開啟 APK 版設定</string>
     <string name="catalog_system_settings">系統元件設定</string>
     <string name="catalog_apk_installed">APK 版：%1$s</string>
@@ -31,8 +29,6 @@
     <string name="catalog_more_description">%1$s 的更多選項</string>
     <string name="catalog_launch_failed">找不到可開啟此項目的 APP</string>
     <string name="catalog_not_installed">未安裝</string>
-    <string name="catalog_system_component">Android 系統元件</string>
-    <string name="catalog_summary_complete">版本查詢完成</string>
     <string name="catalog_store_title">即將開啟 Google Play</string>
     <string name="catalog_store_message">請在 Play 商店確認此 APP 的安裝或更新資訊。</string>
 </resources>

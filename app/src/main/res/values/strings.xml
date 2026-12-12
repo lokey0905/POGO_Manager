@@ -7,14 +7,11 @@
     <string name="mh_now">魔物獵人</string>
     <string name="mh_nowAppList">魔物獵人 APP 列表</string>
     <string name="ok">確定</string>
-    <string name="copy">複製</string>
-    <string name="error">錯誤</string>
     <string name="retry">重試</string>
     <string name="cancel">取消</string>
     <string name="home">首頁</string>
     <string name="about">關於</string>
     <string name="share">分享</string>
-    <string name="copied">已複製</string>
     <string name="shortcuts">捷徑</string>
     <string name="contact">聯絡我</string>
     <string name="manual">使用手冊</string>
@@ -22,7 +19,6 @@
     <string name="refreshing">取得資料中…</string>
     <string name="setting">設定</string>
     <string name="download">下載</string>
-    <string name="downloadAgain">重新下載</string>
     <string name="downloadProblem">無法正常下載</string>
     <string name="update">更新</string>
     <string name="updateContent">更新內容：</string>
@@ -38,32 +34,22 @@
     <string name="pgtools_switched_release">已切換至 PGTools 正式版</string>
     <string name="dialogDisableAutoUpdateTitle">關閉 Play 商店自動更新</string>
     <string name="dialogDisableAutoUpdateMessage">在 Play 商店頁面點右上角的三點選單，取消勾選「啟用自動更新」。</string>
-    <string name="checkUpdate">檢查更新</string>
-    <string name="unlockPremium">解鎖付費版本</string>
-    <string name="location">定位</string>
     <string name="notChecked">未檢查</string>
     <string name="nearbySharing">快速分享（鄰近分享）</string>
-    <string name="networkError">網路可能異常，請稍後再試</string>
     <string name="versionCheckFailed">版本查詢失敗，請檢查網路後重試</string>
     <string name="versionCheckFailedShort">查詢失敗</string>
-    <string name="versionCheckPartialFailed">部分版本資料取得失敗</string>
     <string name="versionCheckNoSupportedVersion">目前無支援版本</string>
     <string name="shareManager">分享管理器</string>
     <string name="cancelOperation">取消操作</string>
-    <string name="thanksForWaiting">感謝您的耐心等候：）</string>
     <string name="versionTooHigh">（版本過高）</string>
     <string name="testVersion">測試版</string>
-    <string name="getPolygonKey">暴力功key(實驗性)</string>
     <string name="requestPermission">請允許定位權限後再重試</string>
     <string name="somethingWrong">發生一些錯誤</string>
     <string name="more_options">其他選項</string>
-    <string name="noUpdate">詳情</string>
-    <string name="picture">圖片</string>
     <string name="doNotShowAgain">不再顯示</string>
     <string name="developerModeIsOff">開發者選項未開啟</string>
     <string name="isNotMIUI">非 MIUI 系統</string>
 
-    <string name="appsAllUpdated">全部APP皆已最新版本</string>
     <string name="apps_ARMV8a">64 位元</string>
     <string name="apps_ARMV7a">32 位元</string>
 
@@ -77,8 +63,8 @@
     <string name="rom_releaseKey">系統簽名正常</string>
     <string name="rom_testKey">系統使用測試金鑰簽名</string>
     <string name="rom_unknown">系統簽名異常</string>
-    <string name="supported">支援</string>
 
+    <string name="supported">支援</string>
     <string name="unsupported">不支援</string>
     <string name="unsupportedDevices">不支援的裝置</string>
     <string name="unsupportedDevicesPokeAres">非三星裝置預設不能下載三星版本寶可夢。\n若仍要下載，請到設定開啟「允許下載三星版本寶可夢」。</string>
@@ -98,7 +84,6 @@
     <string name="shortcutsTitle">長按可新增捷徑</string>
     <string name="shortcutsTitle_docAndTool">工具與捷徑</string>
     <string name="shortcutsTitle_poke">寶可夢相關捷徑</string>
-    <string name="shortcutsTitle_mhn">魔物獵人相關捷徑</string>
     <string name="shortcutsTitle_download">其他檔案下載</string>
     <string name="shortcuts_MiuiXSpace">MIUI／HyperOS 應用雙開</string>
     <string name="shortcuts_locationSettings">定位設定</string>
@@ -107,8 +92,6 @@
     <string name="shortcuts_coolDownCalculator">位置冷卻計算機</string>
     <string name="shortcuts_PGToolsFile">PGTools 設定檔（贊助版本）</string>
     <string name="shortcuts_PGToolsRaids">PGTools 雷達</string>
-    <string name="shortcuts_island">island 創建雙開環境</string>
-    <string name="shortcuts_pokeMod">下載PokeMod</string>
     <string name="shortcuts_gpx1">全球 AI 整合 GPX 路徑檔</string>
     <string name="shortcuts_pokeInfo">報寶貝雷達</string>
     <string name="shortcuts_pokeInfoMessage">報寶貝若顯示黑影，請重新整理網頁，約 30 次後會恢復正常。</string>
@@ -119,15 +102,8 @@
     <string name="downloadAPK">下載 APK 檔</string>
 
     <string name="locationAccuracyActivity1">定位精確度</string>
-    <string name="locationAccuracyActivity2">開關捷徑</string>
 
     <string name="format_installApps">發現 %1$d 個 APP 可更新</string>
-    <string name="format_newerVersion">支援版本：%1$s</string>
-    <string name="format_newerVersion_other">支援版本：%1$s %2$s</string>
-    <string name="format_installVersion">安裝版本：%1$s</string>
-    <string name="format_installVersion_other">安裝版本：%1$s %2$s</string>
-    <string name="format_newerVersion_Gps32">支援版本：已修改無廣告版本</string>
-    <string name="format_newerVersion_Gps64">支援版本：已修改無廣告版本(64位元)</string>
 
     <string name="dialogDownloadTitle">即將開始下載</string>
     <string name="dialogDownloadMessage">請在網頁點擊【Download】／【Download APK】或【下載】按鈕以下載 APK</string>
@@ -144,14 +120,13 @@
     <string name="dialogCheckLocationAccuracyTitle">建議調整定位服務設定</string>
     <string name="dialogCheckLocationAccuracyPositive">前往設定</string>
     <string name="dialogCheckLocationAccuracyMessage">上述任一項開啟時，模擬定位可能跳回真實位置，建議前往關閉。\n\n若已全部關閉，可忽略此訊息。</string>
-    <string name="dialogDownloadOfficialMessage">請選擇下載方式：在 Play 商店下載或直接下載 APK</string>
     <string name="dialogInstallSamsungStoreTitle">尚未安裝三星應用商店</string>
     <string name="dialogInstallSamsungStoreMessage">尚未安裝三星應用商店，三星雙開版本寶可夢的部分功能可能無法正常運作。要前往下載嗎？</string>
+
     <string name="home_android_version">Android %1$s（API %2$d），%3$s</string>
     <string name="home_abi_bits">%1$s（%2$s）</string>
     <string name="home_ram">%1$d GB</string>
     <string name="home_ram_dual_app">%1$d GB（%2$s雙開）</string>
-
     <string name="androidDevices">裝置名稱：</string>
     <string name="androidVersion">系統版本：</string>
     <string name="androidAbi">系統架構：</string>
@@ -160,7 +135,6 @@
     <string name="androidARM64SupperTrue">完整支援 Pokemod &amp; PGTools\n完整支援魔物獵人</string>
     <string name="androidARM64SupperFalse">不支援 Pokemod &amp; PGTools\n不支援魔物獵人</string>
 
-    <string name="appsMHNPage_supportVersion_MHNTools">MHNTools支援版本：</string>
     <string name="appsMHNPage_MHNTitle">原版魔物獵人客戶端</string>
     <string name="appsMHNPage_MHNAPPName">MH Now【魔物獵人】</string>
     <string name="appsMHNPage_MHNToolsTitle">魔物獵人修改工具</string>
@@ -174,16 +148,8 @@
     <string name="popup_menu_officialLink">官方網站</string>
     <string name="popup_menu_setting">管理</string>
 
-    <string name="appsPokePage_supportVersion">支援版本</string>
-    <string name="appsPokePage_supportVersion_textfield">選擇下載版本</string>
-    <string name="appsPokePage_supportVersion_pokemon">Pokémon GO 版本：</string>
     <string name="appsPokePage_supportVersion_pokemon_min">Pokémon GO 最低版本：</string>
     <string name="appsPokePage_supportVersion_polygon">Polygon 支援版本：</string>
-    <string name="appsPokePage_supportVersion_PGSharpRoot">PGSharp Root 支援版本：</string>
-    <string name="appsPokePage_supportVersion_PGTools">PGTools 支援版本：</string>
-    <string name="appsPokePage_supportVersion_PGToolsTest">PGTools 測試版支援版本：</string>
-    <string name="appsPokePage_supportVersion_Pokemod">Pokemod 支援版本：</string>
-    <string name="compatibility_title">版本相容性</string>
     <string name="compatibility_target_version">目標 Pokémon GO 版本</string>
     <string name="compatibility_show_all_versions">查看全部支援版本</string>
     <string name="compatibility_collapse_all_versions">收合全部支援版本</string>
@@ -231,8 +197,6 @@
     <string name="preferences_allow_download_on_non_arm64_Summary">部分功能可能無法正常運作</string>
     <string name="preferences_location_accuracy_Title">定位精確度捷徑</string>
     <string name="preferences_location_accuracy_Summary">使用模擬定位時請關閉定位精確度，使用真實定位時可開啟。點一下前往設定</string>
-    <string name="preferences_location_accuracy_switch_Title">定位精確度捷徑設定</string>
-    <string name="preferences_location_accuracy_switch_Summary">若定位精確度捷徑失效，啟用選項後會前往定位設定頁面</string>
     <string name="preferences_location_check_A12_Title">新方式偵測模擬定位</string>
     <string name="preferences_location_check_A12_Summary">使用 Android 12 新版 API 偵測模擬定位</string>
     <string name="preferences_location_accuracy_check_Title">不再偵測定位精確度</string>
