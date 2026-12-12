@@ -659,9 +659,9 @@ class AppsPoke : Fragment() {
             )
             setIconResource(
                 if (allSupportedVersionsExpanded) {
-                    R.drawable.baseline_expand_less_24
+                    R.drawable.ic_expand_less_24
                 } else {
-                    R.drawable.baseline_expand_more_24
+                    R.drawable.ic_expand_more_24
                 }
             )
         }

@@ -95,7 +95,7 @@
                                 android:layout_height="50dp"
                                 android:layout_gravity="center"
                                 android:importantForAccessibility="no"
-                                app:srcCompat="@drawable/baseline_calculate_24" />
+                                app:srcCompat="@drawable/ic_calculate_24" />
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -132,7 +132,7 @@
                                 android:layout_height="50dp"
                                 android:layout_gravity="center"
                                 android:importantForAccessibility="no"
-                                app:srcCompat="@drawable/baseline_developer_mode_24" />
+                                app:srcCompat="@drawable/ic_developer_mode_24" />
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -169,7 +169,7 @@
                                 android:layout_height="50dp"
                                 android:layout_gravity="center"
                                 android:importantForAccessibility="no"
-                                app:srcCompat="@drawable/baseline_settings_24" />
+                                app:srcCompat="@drawable/ic_edit_location_24" />
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -207,7 +207,7 @@
                                 android:layout_height="50dp"
                                 android:layout_gravity="center"
                                 android:importantForAccessibility="no"
-                                app:srcCompat="@drawable/ic_baseline_share_location_24" />
+                                app:srcCompat="@drawable/ic_my_location_24" />
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -244,7 +244,7 @@
                                 android:layout_height="50dp"
                                 android:layout_gravity="center"
                                 android:importantForAccessibility="no"
-                                app:srcCompat="@drawable/outline_switch_account_24" />
+                                app:srcCompat="@drawable/ic_switch_account_24" />
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -281,7 +281,7 @@
                                 android:layout_height="50dp"
                                 android:layout_gravity="center"
                                 android:importantForAccessibility="no"
-                                app:srcCompat="@drawable/baseline_share_24" />
+                                app:srcCompat="@drawable/ic_share_24" />
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -318,7 +318,7 @@
                                 android:layout_height="50dp"
                                 android:layout_gravity="center"
                                 android:importantForAccessibility="no"
-                                app:srcCompat="@drawable/baseline_call_split_24" />
+                                app:srcCompat="@drawable/ic_call_split_24" />
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -376,7 +376,7 @@
                                 android:layout_height="50dp"
                                 android:layout_gravity="center"
                                 android:importantForAccessibility="no"
-                                app:srcCompat="@drawable/baseline_menu_book_24" />
+                                app:srcCompat="@drawable/ic_menu_book_24" />
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -450,7 +450,7 @@
                                 android:layout_height="50dp"
                                 android:layout_gravity="center"
                                 android:importantForAccessibility="no"
-                                app:srcCompat="@drawable/baseline_radar_24" />
+                                app:srcCompat="@drawable/ic_radar_24" />
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -487,7 +487,7 @@
                                 android:layout_height="50dp"
                                 android:layout_gravity="center"
                                 android:importantForAccessibility="no"
-                                app:srcCompat="@drawable/baseline_radar_24" />
+                                app:srcCompat="@drawable/ic_radar_24" />
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -524,7 +524,7 @@
                                 android:layout_height="50dp"
                                 android:layout_gravity="center"
                                 android:importantForAccessibility="no"
-                                app:srcCompat="@drawable/baseline_map_24" />
+                                app:srcCompat="@drawable/ic_map_24" />
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -561,7 +561,7 @@
                                 android:layout_height="50dp"
                                 android:layout_gravity="center"
                                 android:importantForAccessibility="no"
-                                app:srcCompat="@drawable/baseline_insert_drive_file_24" />
+                                app:srcCompat="@drawable/ic_draft_24" />
 
                             <TextView
                                 android:layout_width="match_parent"

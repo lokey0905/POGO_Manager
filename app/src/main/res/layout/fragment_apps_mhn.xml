@@ -114,7 +114,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:text="@string/compatibility_show_all_versions"
-                                app:icon="@drawable/baseline_expand_more_24"
+                                app:icon="@drawable/ic_expand_more_24"
                                 app:iconGravity="textEnd"
                                 app:iconTint="?attr/colorPrimary" />
 
@@ -230,7 +230,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:src="@drawable/ic_baseline_more_vert_24" />
+                                android:src="@drawable/ic_more_vert_24" />
 
                         </LinearLayout>
 
@@ -348,7 +348,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:src="@drawable/ic_baseline_more_vert_24" />
+                                android:src="@drawable/ic_more_vert_24" />
 
                         </LinearLayout>
 
@@ -477,7 +477,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:src="@drawable/ic_baseline_more_vert_24" />
+                                android:src="@drawable/ic_more_vert_24" />
 
                         </LinearLayout>
 
@@ -597,7 +597,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:src="@drawable/ic_baseline_more_vert_24" />
+                                android:src="@drawable/ic_more_vert_24" />
 
                         </LinearLayout>
 

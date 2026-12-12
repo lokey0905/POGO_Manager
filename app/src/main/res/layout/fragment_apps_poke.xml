@@ -111,7 +111,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:text="@string/compatibility_show_all_versions"
-                                app:icon="@drawable/baseline_expand_more_24"
+                                app:icon="@drawable/ic_expand_more_24"
                                 app:iconGravity="textEnd"
                                 app:iconTint="?attr/colorPrimary" />
 
@@ -288,7 +288,7 @@
                                 android:layout_gravity="end"
                                 android:contentDescription="@string/more_options"
                                 android:background="?attr/selectableItemBackgroundBorderless"
-                                android:src="@drawable/ic_baseline_more_vert_24" />
+                                android:src="@drawable/ic_more_vert_24" />
 
                         </LinearLayout>
 
@@ -399,7 +399,7 @@
                                 android:layout_gravity="end"
                                 android:contentDescription="@string/more_options"
                                 android:background="?attr/selectableItemBackgroundBorderless"
-                                android:src="@drawable/ic_baseline_more_vert_24" />
+                                android:src="@drawable/ic_more_vert_24" />
 
                         </LinearLayout>
 
@@ -508,7 +508,7 @@
                                 android:layout_gravity="end"
                                 android:contentDescription="@string/more_options"
                                 android:background="?attr/selectableItemBackgroundBorderless"
-                                android:src="@drawable/ic_baseline_more_vert_24" />
+                                android:src="@drawable/ic_more_vert_24" />
 
                         </LinearLayout>
 
@@ -615,7 +615,7 @@
                                 android:layout_gravity="end"
                                 android:contentDescription="@string/more_options"
                                 android:background="?attr/selectableItemBackgroundBorderless"
-                                android:src="@drawable/ic_baseline_more_vert_24" />
+                                android:src="@drawable/ic_more_vert_24" />
 
                         </LinearLayout>
 
@@ -723,7 +723,7 @@
                                 android:layout_gravity="end"
                                 android:contentDescription="@string/more_options"
                                 android:background="?attr/selectableItemBackgroundBorderless"
-                                android:src="@drawable/ic_baseline_more_vert_24" />
+                                android:src="@drawable/ic_more_vert_24" />
 
                         </LinearLayout>
 
@@ -831,7 +831,7 @@
                                 android:layout_gravity="end"
                                 android:contentDescription="@string/more_options"
                                 android:background="?attr/selectableItemBackgroundBorderless"
-                                android:src="@drawable/ic_baseline_more_vert_24" />
+                                android:src="@drawable/ic_more_vert_24" />
 
                         </LinearLayout>
 
@@ -939,7 +939,7 @@
                                 android:layout_gravity="end"
                                 android:contentDescription="@string/more_options"
                                 android:background="?attr/selectableItemBackgroundBorderless"
-                                android:src="@drawable/ic_baseline_more_vert_24" />
+                                android:src="@drawable/ic_more_vert_24" />
 
                         </LinearLayout>
 
@@ -1055,7 +1055,7 @@
                                 android:layout_gravity="end"
                                 android:contentDescription="@string/more_options"
                                 android:background="?attr/selectableItemBackgroundBorderless"
-                                android:src="@drawable/ic_baseline_more_vert_24" />
+                                android:src="@drawable/ic_more_vert_24" />
 
                         </LinearLayout>
 
@@ -1165,7 +1165,7 @@
                                 android:layout_gravity="end"
                                 android:contentDescription="@string/more_options"
                                 android:background="?attr/selectableItemBackgroundBorderless"
-                                android:src="@drawable/ic_baseline_more_vert_24" />
+                                android:src="@drawable/ic_more_vert_24" />
 
                         </LinearLayout>
 
@@ -1273,7 +1273,7 @@
                                 android:layout_gravity="end"
                                 android:background="?attr/selectableItemBackgroundBorderless"
                                 android:contentDescription="@string/more_options"
-                                android:src="@drawable/ic_baseline_more_vert_24" />
+                                android:src="@drawable/ic_more_vert_24" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -1380,7 +1380,7 @@
                                 android:layout_gravity="end"
                                 android:contentDescription="@string/more_options"
                                 android:background="?attr/selectableItemBackgroundBorderless"
-                                android:src="@drawable/ic_baseline_more_vert_24" />
+                                android:src="@drawable/ic_more_vert_24" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -1495,7 +1495,7 @@
                                 android:layout_gravity="end"
                                 android:contentDescription="@string/more_options"
                                 android:background="?attr/selectableItemBackgroundBorderless"
-                                android:src="@drawable/ic_baseline_more_vert_24" />
+                                android:src="@drawable/ic_more_vert_24" />
 
                         </LinearLayout>
 
@@ -1603,7 +1603,7 @@
                                 android:layout_gravity="end"
                                 android:contentDescription="@string/more_options"
                                 android:background="?attr/selectableItemBackgroundBorderless"
-                                android:src="@drawable/ic_baseline_more_vert_24" />
+                                android:src="@drawable/ic_more_vert_24" />
 
                         </LinearLayout>
 

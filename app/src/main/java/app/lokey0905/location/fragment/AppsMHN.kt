@@ -289,8 +289,8 @@ class AppsMHN : Fragment() {
         view.findViewById<MaterialButton>(R.id.mhn_toggle_all_supported_versions).apply {
             setText(if (allSupportedVersionsExpanded) R.string.compatibility_collapse_all_versions
                 else R.string.compatibility_show_all_versions)
-            setIconResource(if (allSupportedVersionsExpanded) R.drawable.baseline_expand_less_24
-                else R.drawable.baseline_expand_more_24)
+            setIconResource(if (allSupportedVersionsExpanded) R.drawable.ic_expand_less_24
+                else R.drawable.ic_expand_more_24)
         }
     }
 
