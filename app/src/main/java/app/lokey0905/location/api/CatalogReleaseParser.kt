@@ -1,11 +1,11 @@
 package app.lokey0905.location.api
 
+import app.lokey0905.location.update.numericReleaseVersion
 import org.json.JSONObject
 import java.net.URI
 
 data class CatalogRelease(val versionName: String, val downloadUrl: String)
 
-private val catalogNumericVersion = Regex("[vV]?\\d+(?:\\.\\d+)*")
 private val catalogApkName = Regex("[A-Za-z0-9][A-Za-z0-9._-]*\\.apk", RegexOption.IGNORE_CASE)
 
 /** The new page uses the same joystick metadata as Pokémon, without a new server contract. */
@@ -18,14 +18,14 @@ fun parseJoystickCatalogRelease(json: String): CatalogRelease {
 }
 
 /** Only published, numeric stable releases and APK assets belonging to this repository are accepted. */
-fun parseFitnessCatalogRelease(json: String): CatalogRelease {
+fun parseFitnessCatalogRelease(json: String, expectedTag: String? = null): CatalogRelease {
     val release = JSONObject(json)
     require(release.get("draft") == false && release.get("prerelease") == false) {
         "Fitness Hooks release is not a published stable release"
     }
     val tag = release.getString("tag_name").trim()
-    require(catalogNumericVersion.matches(tag)) { "Invalid Fitness Hooks release version" }
-    val version = tag.removePrefix("v").removePrefix("V")
+    require(expectedTag == null || tag == expectedTag) { "Fitness Hooks release changed during lookup" }
+    val version = requireNotNull(numericReleaseVersion(tag)) { "Invalid Fitness Hooks release version" }
     val assets = release.getJSONArray("assets")
     val trustedAssets = buildList {
         for (index in 0 until assets.length()) {

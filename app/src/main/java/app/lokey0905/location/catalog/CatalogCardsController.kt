@@ -44,12 +44,25 @@ class CatalogCardsController(
     showSectionHeaders: Boolean = false,
     private val onProgress: (loading: Boolean, failedCount: Int) -> Unit = { _, _ -> }
 ) {
-    private data class SourceState(
-        var release: CatalogRelease? = null,
-        var loading: Boolean = false,
-        var failed: Boolean = false,
+    internal class SourceState {
+        var release: CatalogRelease? = null
+            private set
+        var staleVersion: String? = null
+            private set
+        var loading = false
+        var failed = false
         var checkedAtMillis: Long? = null
-    )
+
+        fun finish(app: CatalogApp, result: CatalogRelease?, cachedVersion: String?) {
+            failed = result == null
+            loading = false
+            // Fitness cache is display-only. Updates and downloads need a fresh release.
+            staleVersion = if (app == CatalogApp.FITNESS && failed) {
+                release?.versionName ?: staleVersion ?: cachedVersion
+            } else null
+            if (result != null || app == CatalogApp.FITNESS) release = result
+        }
+    }
 
     private data class InstalledState(val installed: Boolean, val version: String?)
 
@@ -140,22 +153,25 @@ class CatalogCardsController(
                 pending.map { app ->
                     launch {
                         val source = sources.getValue(app)
-                        try {
-                            val release = withTimeout(30_000) { repository.load(app) }
-                            if (requestGeneration == generation && viewIsAlive()) source.release = release
+                        val release = try {
+                            withTimeout(30_000) { repository.load(app) }
                         } catch (_: TimeoutCancellationException) {
-                            if (requestGeneration == generation && viewIsAlive()) source.failed = true
+                            null
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (_: Exception) {
-                            if (requestGeneration == generation && viewIsAlive()) source.failed = true
-                        } finally {
-                            if (requestGeneration == generation && viewIsAlive()) {
-                                source.loading = false
-                                source.checkedAtMillis = SystemClock.elapsedRealtime()
-                                render(app)
-                                publishProgress()
-                            }
+                            null
+                        }
+                        val cached = if (release == null && app == CatalogApp.FITNESS &&
+                            source.release == null && source.staleVersion == null
+                        ) {
+                            repository.cachedFitnessVersion()
+                        } else null
+                        if (requestGeneration == generation && viewIsAlive()) {
+                            source.finish(app, release, cached)
+                            source.checkedAtMillis = SystemClock.elapsedRealtime()
+                            render(app)
+                            publishProgress()
                         }
                     }
                 }.joinAll()
@@ -195,9 +211,10 @@ class CatalogCardsController(
         card.findViewById<TextView>(R.id.catalog_latest).apply {
             visibility = if (source == null) View.GONE else View.VISIBLE
             if (source != null) {
+                val lastVersion = source.release?.versionName ?: source.staleVersion
                 val version = when {
                     source.loading -> context.getString(R.string.catalog_source_loading)
-                    source.failed && source.release != null -> context.getString(R.string.catalog_source_stale, source.release!!.versionName)
+                    source.failed && lastVersion != null -> context.getString(R.string.catalog_source_stale, lastVersion)
                     source.failed -> context.getString(R.string.catalog_source_failed)
                     else -> source.release?.versionName ?: context.getString(R.string.version_value_unknown)
                 }
