@@ -1,5 +1,3 @@
-[← 返回使用說明總入口](https://hackmd.io/@lokey0905/POGOManager)｜[寶可夢使用教學](https://hackmd.io/@lokey0905/pokemongo)
-
 # 寶可夢付費軟體購買指南
 
 > [!WARNING]

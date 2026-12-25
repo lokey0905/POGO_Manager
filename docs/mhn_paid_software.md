@@ -1,5 +1,3 @@
-[← 返回使用說明總入口](https://hackmd.io/@lokey0905/POGOManager)｜[魔物獵人使用教學](https://hackmd.io/@lokey0905/Mhntools)
-
 # 魔物獵人付費輔助軟體購買指南
 
 > [!WARNING]
