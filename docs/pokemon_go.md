@@ -16,7 +16,7 @@
 | 查冷卻時間，或突然抓不到、轉不到 | [冷卻計算](#cooldown) ／ [捕捉和轉補給站的限制](#soft-lock) |
 | 想了解寶可夢與好友玩法 | [看 IV](#wild-iv) ／ [VIP 邀請函](#ex-raids) ／ [交換與送禮](#trades) ／ [亮晶晶好朋友](#lucky-friends) ／ [道館寶可幣](#gym-coins) |
 | [定位出問題？先看這裡](#faq) | [錯誤 11](#error-11) ／ [錯誤 12](#error-12) ／ [定位跳回](#location-jumps-back) |
-| 三星手機 | [桌面找不到遊戲](#samsung-game-icon) ／ [進遊戲後搖桿消失](#samsung-floating) |
+| 三星手機 | [桌面找不到遊戲](#samsung-game-icon) ／ [進遊戲後搖桿消失](#samsung-floating) ／ [一直閃全螢幕提示](#samsung-fullscreen-hint) |
 | 兩個寶可夢要怎麼同時顯示？ | [雙開與分割畫面](#split-screen) |
 | 登入遇到問題 | [Error 15／白畫面](#login-15) ／ [生日選錯，找不到 Google 登入](#login-birthday) |
 | 團體戰無法加入 | [進不去大廳（error_max_lobbies_reached）](#raid-lobbies) |
@@ -179,7 +179,7 @@
 | 手機 | 設定位置 |
 |---|---|
 | 小米／紅米／POCO | 設定 → 桌面 → 系統導航方式 → 選「全螢幕手勢」，再開啟「隱藏手勢提醒線」 |
-| 三星 | 設定 → 顯示 → 導覽列 → 選「滑動手勢」 |
+| 三星 | 設定 → 顯示螢幕 → 導覽列 → 選「滑動手勢」 |
 | Nothing／Google Pixel | 在手機「設定」搜尋「操作模式」→ 選「手勢操作」 |
 
 切換後遊戲可能會重新載入，建議先改好再開分割畫面。想繼續用三個按鍵，就把常操作的帳號放在**上面**的畫面。
@@ -991,6 +991,26 @@ PGTools 在 6.1.7 版重新開放 PaG（官方 Discord 2026 年 12 月 8 日公�
 回到 GPS JoyStick，確認搖桿已啟動，再進遊戲看搖桿是否還在。**如果桌面上也看不到搖桿**，先確認有按[「開始」](#start-joystick)，再到手機「設定」→「應用程式」→ 右上角 ︙ →「特殊存取權」，檢查搖桿能否顯示在其他 App 上層。
 
 找不到「優先模式」？部分新版三星已把遊戲模式移至「設定」→「模式與日常行程」。可對照[遊戲加速器入口](https://www.samsung.com/tw/support/apps-services/know-more-about-the-game-booster-app/)與[新版遊戲模式](https://www.samsung.com/tw/support/apps-services/updates-to-game-booster-settings-and-features-on-the-samsung-galaxy-devices/)。
+
+---
+
+<a id="samsung-fullscreen-hint"></a>
+### 三星｜進遊戲後，一直閃「此應用程式正在使用全螢幕」
+
+這是三星的全螢幕操作說明。在遊戲裡閃太快，會按不到「確定」，改用 YouTube 按一次就好：
+
+1. 打開 YouTube，隨便播放一部影片，點影片右下角的「全螢幕」。
+2. 出現下圖的說明後，從手機充電孔那一側的螢幕邊緣往內滑（手機直拿時，就是從最下面往上滑）。
+
+   <img width="320" src="https://raw.githubusercontent.com/lokey0905/POGO_Manager/master/docs/images/samsung-fullscreen-swipe.png" alt="三星全螢幕說明：從螢幕最下面往上滑" />
+
+3. 出現「確定」後，點 **「確定」**。只有滑動、沒點「確定」的話，回到遊戲還會繼續閃。
+
+   <img width="320" src="https://raw.githubusercontent.com/lokey0905/POGO_Manager/master/docs/images/samsung-fullscreen-confirm.png" alt="三星全螢幕說明：滑動後會出現「確定」，點下去才算完成" />
+
+4. 回到寶可夢，確認提示不再出現。
+
+**另一個方法：** 手機「設定」→「顯示螢幕」→「導覽列」→ 選「滑動手勢」，再重新打開遊戲。之後改回三個按鍵可能會再閃，到時再照上面的步驟按一次「確定」。
 
 ---
 
