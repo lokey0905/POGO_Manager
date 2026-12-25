@@ -1,20 +1,31 @@
-# POGO Manager 使用說明總入口
+# PoGo管理器 使用說明總入口
 
-歡迎使用 POGO Manager。  
-請依照你要使用的遊戲或用途，選擇對應的教學頁面。
+歡迎使用 PoGo管理器。請依照你要玩的遊戲或用途，點選對應的教學頁面。
+
+> **第一次拿到手機，先看這 3 件事**
+> 1. **免費的搖桿就能改定位：** 手機已裝好 GPS JoyStick 搖桿，可以選地點或走路線，不必另外購買付費軟體。
+> 2. **每次開遊戲的順序：** 先開搖桿，選好地點並按「開始」，確認畫面上出現搖桿；要用輔助軟體再開輔助軟體；最後才開遊戲。
+> 3. **先關掉遊戲的自動更新：** 到 Play 商店關閉該遊戲的「啟用自動更新」，避免遊戲自己更新後，輔助軟體還沒支援新版本。
 
 ---
 
-## 請選擇你要使用的項目
+## 遊戲教學
 
-| 使用項目 | 教學連結 |
+| 教學頁面 | 內容 |
 |---|---|
-| Pokémon GO 寶可夢 | [寶可夢輔助功能使用說明](https://hackmd.io/@lokey0905/pokemongo) |
-| 寶可夢付費軟體 | [付費／贊助版本購買說明](https://hackmd.io/@lokey0905/pokemon_paid) |
-| Monster Hunter Now 魔物獵人 | [魔物獵人輔助功能使用說明](https://hackmd.io/@lokey0905/Mhntools) |
-| 魔物獵人付費輔助軟體 | [MHNTools 與 HyliMods 購買說明](https://hackmd.io/@lokey0905/mhn_paid) |
-| Pikmin Bloom 皮克敏 | [皮克敏輔助功能使用說明](https://hackmd.io/@lokey0905/Pikmin) |
-| 單純修改定位 | [單純修改定位功能使用說明](https://hackmd.io/@lokey0905/GPSJoystick) |
+| [Pokémon GO 寶可夢](https://hackmd.io/@lokey0905/pokemongo) | 搖桿、Pokemod、PGTools、雷達、冷卻時間、錯誤 11／12、安裝與更新 |
+| [Monster Hunter Now 魔物獵人](https://hackmd.io/@lokey0905/Mhntools) | 定位權限、版本檢查、搖桿、MHNTools 功能中英對照 |
+| [Pikmin Bloom 皮克敏](https://hackmd.io/@lokey0905/Pikmin) | 步數來源設定、Fitness Hooks（推薦）、DeFit 與 Google Fit（舊方法）、搖桿 |
+| [單純修改定位](https://hackmd.io/@lokey0905/GPSJoystick) | 只用搖桿改定位、匯入 GPX 路線、定位跳回的處理 |
+
+## 付費軟體購買說明
+
+免費版已經可以改定位和手動遊玩。想要自動抓寶可夢或自動狩獵，再看下面兩頁比較各軟體的功能、費用和防詐騙注意事項。本賣場不提供代購。
+
+| 教學頁面 | 內容 |
+|---|---|
+| [寶可夢付費軟體購買指南](https://hackmd.io/@lokey0905/pokemon_paid) | PGTools、Pokemod、Shungo、PolygonX |
+| [魔物獵人付費軟體購買指南](https://hackmd.io/@lokey0905/mhn_paid) | MHNTools、HyliMods |
 
 ---
 
