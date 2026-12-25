@@ -110,9 +110,22 @@
 <a id="split-screen"></a>
 ### 同時顯示兩個寶可夢（分割畫面）
 
+先把兩個寶可夢都打開過，再照自己的手機操作。每個牌子都有「三個按鍵」和「手勢操作」兩支影片，看影片最上面的黃字就能分辨。**紅色圓圈**是手指按的位置。
+
+[小米／紅米／POCO](#split-xiaomi)｜[三星](#split-samsung)｜[Nothing／Google Pixel](#split-pixel)｜[下面的遊戲被按鍵擋住](#split-navbar)
+
+**在遊戲裡看不到下方按鍵？** 遊戲會先把按鍵藏起來，從螢幕底部往上滑就會出現。
+
+<a id="split-xiaomi"></a>
 **小米／紅米／POCO**
 
-1. 按螢幕下方的 **方形鍵**。如果用手勢操作，從螢幕底部往上滑，停一下再放開。
+<video controls width="270" preload="metadata" poster="https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-xiaomi-3key.jpg" src="https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-xiaomi-3key.mp4"></video> <video controls width="270" preload="metadata" poster="https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-xiaomi-gesture.jpg" src="https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-xiaomi-gesture.mp4"></video>
+
+影片沒出現？直接打開：[三個按鍵](https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-xiaomi-3key.mp4)｜[手勢操作](https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-xiaomi-gesture.mp4)
+
+1. 打開最近使用的應用程式：
+   - **三個按鍵：** 從螢幕底部往上滑，叫出按鍵，再點 **方形鍵**。
+   - **手勢操作：** 從螢幕底部往上滑一次，**再滑第二次**，停一下再放開。
 2. 找到兩張「Pokémon GO」卡片，**長按其中一張的遊戲畫面**，再點旁邊「上下兩個方框」的圖示。
 
    <img width="274" src="https://raw.githubusercontent.com/lokey0905/POGO_Manager/master/docs/images/redmi-pgo-split-recent.png" alt="最近使用的應用程式：長按其中一張 Pokémon GO 卡片" /> <img width="213" src="https://raw.githubusercontent.com/lokey0905/POGO_Manager/master/docs/images/redmi-pgo-split-option.png" alt="分割畫面：點鎖頭下方、上下兩個方框的圖示" />
@@ -123,9 +136,32 @@
 
 4. **退出分割畫面：** 按住中間的分隔線，往螢幕最上方或最下方拖，另一個畫面就會放大。
 
-**類原生 Android 系統／Samsung OneUI**
+<a id="split-samsung"></a>
+**三星（One UI）**
 
-1. 從螢幕底部往上滑，停一下再放開。用三鍵導覽的話，按「最近使用的應用程式」鍵。
+<video controls width="270" preload="metadata" poster="https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-samsung-3key.jpg" src="https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-samsung-3key.mp4"></video> <video controls width="270" preload="metadata" poster="https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-samsung-gesture.jpg" src="https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-samsung-gesture.mp4"></video>
+
+影片沒出現？直接打開：[三個按鍵](https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-samsung-3key.mp4)｜[手勢操作](https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-samsung-gesture.mp4)
+
+1. 打開最近使用的應用程式：
+   - **三個按鍵：** 從螢幕底部往上滑，叫出按鍵，再點 **三條線的按鍵**。
+   - **手勢操作：** 從螢幕底部往上滑，停一下再放開。
+2. 找到 Pokémon GO，**點卡片正上方的精靈球圖示**，再點「以分割畫面檢視開啟」。
+3. 第一個寶可夢會固定在上方。在下方「最近使用的應用程式」點**另一個 Pokémon GO**。
+4. **退出分割畫面：** 把中間的分隔線拖到螢幕最上方或最下方。
+
+<a id="split-pixel"></a>
+**Nothing／Google Pixel（類原生 Android 系統）**
+
+影片用 Nothing 手機示範，Google Pixel 的操作方式相同。
+
+<video controls width="270" preload="metadata" poster="https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-nothing-3key.jpg" src="https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-nothing-3key.mp4"></video> <video controls width="270" preload="metadata" poster="https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-nothing-gesture.jpg" src="https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-nothing-gesture.mp4"></video>
+
+影片沒出現？直接打開：[三個按鍵](https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-nothing-3key.mp4)｜[手勢操作](https://cdn.jsdelivr.net/gh/lokey0905/POGO_Manager@master/docs/videos/split-nothing-gesture.mp4)
+
+1. 打開最近使用的應用程式：
+   - **三個按鍵：** 從螢幕底部往上滑，叫出按鍵，再點 **方形鍵**。
+   - **手勢操作：** 從螢幕底部往上滑，停一下再放開。
 2. 找到 Pokémon GO，**點卡片正上方的精靈球圖示**，再點「分割畫面」。這裡不用長按遊戲畫面，也不要選「小視窗」。
 
    <img width="284" src="https://raw.githubusercontent.com/lokey0905/POGO_Manager/master/docs/images/nothing-pgo-split.png" alt="Nothing：先點上方的精靈球圖示，再選「應用程式資訊」下方的「分割畫面」" />
@@ -134,6 +170,19 @@
 4. **退出分割畫面：** 把中間的分隔線拖到螢幕最上方或最下方。
 
 其他 Android 手機可能叫「分割螢幕」。找不到另一張卡片時，先確認兩個版本都開過。若選單沒有分割選項，可能是機型或系統不支援，可參考 [Google 分割畫面圖解](https://support.google.com/pixelphone/answer/7444033?hl=zh-Hant)。
+
+<a id="split-navbar"></a>
+#### 下面的遊戲被按鍵擋住怎麼辦？
+
+使用三個按鍵時，分割畫面下方的精靈球可能會被按鍵蓋住。把手機改成手勢操作就能改善：
+
+| 手機 | 設定位置 |
+|---|---|
+| 小米／紅米／POCO | 設定 → 桌面 → 系統導航方式 → 選「全螢幕手勢」，再開啟「隱藏手勢提醒線」 |
+| 三星 | 設定 → 顯示 → 導覽列 → 選「滑動手勢」 |
+| Nothing／Google Pixel | 在手機「設定」搜尋「操作模式」→ 選「手勢操作」 |
+
+切換後遊戲可能會重新載入，建議先改好再開分割畫面。想繼續用三個按鍵，就把常操作的帳號放在**上面**的畫面。
 
 <a id="play-iv"></a>
 ### 飛人 + 看 IV（Pokemod）
